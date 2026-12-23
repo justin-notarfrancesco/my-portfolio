@@ -8,8 +8,8 @@ lineColor: "purple"
 line: "7"
 year: 2026
 wordmark: "vouched"
-featured: true
-order: 1
+featured: false
+order: 4
 ---
 
 ## Overview

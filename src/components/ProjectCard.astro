@@ -57,6 +57,7 @@ const href = `/projects/${slug}`;
       </h3>
       {year && <span class="plate__year mono">{year}</span>}
     </div>
+    <span class="plate__stripe" aria-hidden="true"></span>
 
     <p class="plate__desc">{smart(description)}</p>
     <div class="plate__stack mono dots"><ul aria-label="Stack">{techStack.map((t) => <li>{t}</li>)}</ul></div>
@@ -93,8 +94,8 @@ const href = `/projects/${slug}`;
     height: 100%;
   }
 
+  /* Left unpositioned: the title link's overlay must resolve to the plate. */
   .plate__bar {
-    position: relative;
     display: flex;
     align-items: center;
     gap: 0.75rem;
@@ -102,11 +103,11 @@ const href = `/projects/${slug}`;
     padding-bottom: 0.9rem;
     border-bottom: 1px solid var(--hair);
   }
-  .plate__bar::after {
-    content: '';
-    position: absolute;
-    inset: auto 0 -1px;
+  /* Pulled up to sit over the bar's bottom rule. */
+  .plate__stripe {
+    display: block;
     height: 5px;
+    margin-top: -5px;
     background: var(--accent);
     transform: scaleX(0.18);
     transform-origin: left;
@@ -136,7 +137,7 @@ const href = `/projects/${slug}`;
     outline-offset: 12px;
     border-radius: 2px;
   }
-  .plate:has(.plate__link:focus-visible) .plate__bar::after {
+  .plate:has(.plate__link:focus-visible) .plate__stripe {
     transform: none;
   }
   @media (hover: hover) {
@@ -147,7 +148,7 @@ const href = `/projects/${slug}`;
     .plate:hover .plate__shot img {
       transform: scale(1.015);
     }
-    .plate:hover .plate__bar::after {
+    .plate:hover .plate__stripe {
       transform: none;
     }
   }

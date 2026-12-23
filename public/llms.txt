@@ -16,13 +16,15 @@ Authority Standards Manual, built with Astro as static HTML.
 
 ## Selected projects
 
-- [vouched](https://notar.nyc/projects/vouched): find local businesses through
-  people you know, with real names, no ads, and no paid ranking (Next.js)
+- [Gem Finder](https://notar.nyc/projects/gem-finder): a map that scores places to
+  live across the eastern and central US by what matters to you (React, WebGL 2)
 - [canmycateat.xyz](https://notar.nyc/projects/can-my-cat-eat-xyz): a
   single-purpose cat-nutrition answer engine on the Gemini API
 - [idle](https://notar.nyc/projects/idle): a demo of treasury software for
   startups, built to practice money math: T-bill ladders, maker-checker transfer controls, and a to-the-cent ledger
   priced from live U.S. Treasury data (Next.js, TypeScript, property-based tests)
+- [vouched](https://notar.nyc/projects/vouched): find local businesses through
+  people you know, with real names, no ads, and no paid ranking (Next.js)
 - [LAST STOP](https://notar.nyc/projects/last-stop): a daily subway-themed
   arcade game in vanilla TypeScript and canvas
 - [notar.nyc](https://notar.nyc/projects/this-site): this site

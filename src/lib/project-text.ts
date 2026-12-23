@@ -1,19 +1,4 @@
-/**
- * Pull named `## Heading` sections out of a project's markdown body, verbatim,
- * so the homepage spreads can quote "What I built" and "Outcome" without
- * rendering the whole write-up. Inline `code` is kept; everything else is
- * escaped to plain text.
- */
-
-/** Raw markdown under `## <heading>`, up to the next `## `. Empty if absent. */
-export function section(body: string | undefined, heading: string): string {
-  if (!body) return '';
-  const m = body.match(new RegExp(`^## ${heading}\\s*$`, 'm'));
-  if (!m || m.index === undefined) return '';
-  const rest = body.slice(m.index + m[0].length);
-  const end = rest.search(/^## /m);
-  return (end === -1 ? rest : rest.slice(0, end)).trim();
-}
+/** Text helpers for project frontmatter: typography, inline code, link hosts. */
 
 const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -42,12 +27,12 @@ export function inline(md: string): string {
     .join('');
 }
 
-/** A `- ` bullet list as an array of inline HTML strings. */
-export function bullets(md: string): string[] {
-  return md
-    .split(/\n(?=- )/)
-    .map((b) => inline(b.replace(/^- /, '')))
-    .filter(Boolean);
+/**
+ * The first sentence of a description, for places that show only one. A stop
+ * right after a capital (the "U.S." in "live U.S. Treasury rates") doesn't end it.
+ */
+export function firstSentence(text: string): string {
+  return smart(text).split(/(?<=[^A-Z][.!?])\s+/)[0];
 }
 
 /** "https://www.example.com/x" → "example.com". */

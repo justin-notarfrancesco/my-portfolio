@@ -263,6 +263,13 @@ code {
   font-weight: 400 !important;
   color: var(--dim) !important;
 }
+/* A long address breaks only when it can't fit on a line of its own. */
+.caption .caption__host {
+  flex: 0 1 auto;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 
 .folio {
   display: flex;
@@ -406,7 +413,6 @@ code {
 @media (max-width: 30em) {
   .prose p,
   .prose li,
-  .built li,
   .lede,
   .page__lede {
     hyphens: auto;
@@ -429,7 +435,7 @@ code {
   }
 }
 
-/* --- Print / Save as PDF (portfolios get attached to applications) ------- */
+/* --- Print / Save as PDF --------------------------------------------------- */
 @media print {
   /* Keep the signage bands, ink buttons, and line colors even when the
      browser's "background graphics" option is off; otherwise the white type
@@ -446,7 +452,7 @@ code {
   .subway,
   .band nav,
   .hero__cta,
-  .reach,
+  .spread__actions .btn--text,
   .onward__contact,
   astro-dev-toolbar {
     display: none !important;
@@ -474,7 +480,6 @@ code {
   .group,
   .plate,
   .stat,
-  .built li,
   .prose li {
     break-inside: avoid;
   }

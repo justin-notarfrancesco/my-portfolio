@@ -1,12 +1,11 @@
 /**
- * Profile content shared by the homepage and the About page, so the
- * recruiter quick-scan and the skills index can't drift apart.
+ * Profile links used across the site, and the stats and skills shown on About.
  */
 
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/justin-notarfrancesco/';
 export const GITHUB_URL = 'https://github.com/justin-notarfrancesco';
 
-// Recruiter quick-scan: experience, stack, focus, and working hours.
+// At a glance: experience, stack, focus, and working hours.
 // Each route bullet is a mnemonic for its stat: 5 for 5+, R for React,
 // D for Discovery, E for Eastern.
 export const stats = [
@@ -23,7 +22,7 @@ export const stats = [
 export const skillGroups = [
   { line: 'C', title: 'Core', skills: ['TypeScript', 'JavaScript', 'HTML', 'CSS'] },
   { line: 'F', title: 'Frameworks', skills: ['React', 'Next.js', 'Astro', 'Tailwind CSS'] },
-  { line: 'D', title: 'Focus', skills: ['Search and discovery UX', 'Frontend architecture', 'Web performance', 'Design systems'] },
+  { line: 'D', title: 'Focus', skills: ['Search and discovery UX', 'Frontend architecture', 'Web performance', 'Design system components'] },
   { line: 'Q', title: 'Quality', skills: ['Jest', 'Playwright', 'Storybook', 'Accessibility'] },
   { line: 'L', title: 'Platform', skills: ['REST APIs', 'Vite', 'Vercel', 'Claude Code'] },
 ];

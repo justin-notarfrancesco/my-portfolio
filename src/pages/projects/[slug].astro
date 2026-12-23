@@ -4,7 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 import LineBadge from '../../components/LineBadge.astro';
 import Wordmark from '../../components/wordmarks/Wordmark.astro';
 import { resolveColor } from '../../lib/theme';
-import { host, smart } from '../../lib/project-sections';
+import { firstSentence, host, smart } from '../../lib/project-text';
 import { LINKEDIN_URL } from '../../lib/profile';
 import { PERSON_REF, SITE_URL } from '../../lib/schema';
 
@@ -29,7 +29,6 @@ const prev = line[(at - 1 + line.length) % line.length];
 const next = line[(at + 1) % line.length];
 const num = `1.${at + 1}`;
 const liveHost = host(data.liveUrl);
-const firstSentence = smart(data.description).split(/(?<=\.)\s/)[0];
 const stops = [
   { dir: 'prev', label: 'Previous stop', p: prev },
   { dir: 'next', label: 'Next stop', p: next },
@@ -53,7 +52,7 @@ const schema = {
 
 <Layout title={data.title} description={data.description} type="article" {...(data.image && { image: data.image, imageAlt: `${data.title} screenshot` })}>
   <script type="application/ld+json" slot="head" is:inline set:html={JSON.stringify(schema)} />
-  <article class="page" style={`--accent:${accent};--num:'${num}'`}>
+  <article class="page" style={`--accent:${accent}`}>
     <div class="wrap">
       <div class="chapter">
         <a class="back" href="/projects"><span aria-hidden="true">&larr;</span> All work</a>
@@ -104,7 +103,7 @@ const schema = {
         <div class="detail__shot">
           {
             data.image ? (
-              <img src={data.image} alt={`Screenshot of ${data.title}. ${firstSentence}`} width="2560" height="1600" />
+              <img src={data.image} alt={`Screenshot of ${data.title}. ${firstSentence(data.description)}`} width="2560" height="1600" />
             ) : (
               <div class="detail__placeholder">
                 <LineBadge label={data.line} size={72} eager />
@@ -123,7 +122,7 @@ const schema = {
           <Content />
         </div>
         <aside class="detail__aside" aria-labelledby="spec-title">
-          <p class="aside__head" id="spec-title"><span class="num">{num}.0</span> Spec</p>
+          <p class="aside__head" id="spec-title">Spec</p>
           <dl class="spec">
             <div>
               <dt>Stack</dt>
@@ -267,13 +266,6 @@ const schema = {
     object-fit: cover;
     object-position: top;
   }
-  /* A long address breaks only when it can't fit on a line of its own. */
-  .detail__fig .caption__host {
-    flex: 0 1 auto;
-    min-width: 0;
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
   .detail__placeholder {
     display: grid;
     place-items: center;
@@ -294,11 +286,7 @@ const schema = {
     position: sticky;
     top: 1.5rem;
   }
-  /* Set exactly like a write-up section head, so the two rules line up. */
   .aside__head {
-    display: flex;
-    align-items: baseline;
-    gap: 0.8rem;
     padding-bottom: 0.6rem;
     border-bottom: 2px solid var(--ink);
     font-size: var(--t-micro);
@@ -502,82 +490,42 @@ const schema = {
 </style>
 
 <style is:global>
-  /* Write-up body: numbered like the manual. Each ## becomes a chapter rule. */
-  .prose {
-    counter-reset: h2;
-  }
+  /* Write-up body: plain text. Headings, paragraphs, and simple bullets. */
   .prose h2 {
-    counter-increment: h2;
-    display: flex;
-    align-items: baseline;
-    gap: 0.8rem;
-    margin: 2.5rem 0 1rem;
-    padding-bottom: 0.6rem;
-    border-bottom: 2px solid var(--ink);
-    font-size: var(--t-micro);
-    line-height: 1.3;
-    text-transform: uppercase;
-    letter-spacing: var(--track-caps);
+    margin: 2.5rem 0 0.75rem;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
   }
   .prose h2:first-child {
     margin-top: 0;
   }
   /* A section with nothing written yet (its heading followed straight by the
      next heading, or ending the write-up) stays hidden. The scaffolded
-     sections in src/content/projects/*.md hold only an HTML comment of
-     prompts, which doesn't count as content. Hidden headings also skip the
-     section counter, so the visible numbering stays 1.0, 2.0, 3.0. */
+     sections in src/content/projects/*.md hold only comments, which don't
+     count as content. */
   .prose h2:has(+ h2),
   .prose h2:last-child {
     display: none;
-  }
-  /* Numbered under the project's own figure number: 1.3.1, 1.3.2 … */
-  .prose h2::before {
-    content: var(--num, '1') '.' counter(h2);
-    font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0;
   }
   .prose h3 {
     margin: 1.5rem 0 0.75rem;
   }
   .prose p,
-  .prose li {
+  .prose ul,
+  .prose ol {
     max-width: 66ch;
-  }
-  .prose p {
-    margin-bottom: 1rem;
-    font-size: var(--t-body);
+    margin: 0 0 1rem;
     line-height: 1.6;
     color: var(--ink-2);
     text-wrap: pretty;
   }
-  .prose ul {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 1rem;
-    counter-reset: li;
+  .prose ul,
+  .prose ol {
+    padding-left: 1.25rem;
   }
   .prose li {
-    counter-increment: li;
-    position: relative;
-    padding: 0 0 0.9rem 2.4rem;
-    font-size: var(--t-body);
-    line-height: 1.6;
-    color: var(--ink-2);
-    text-wrap: pretty;
-  }
-  .prose li::before {
-    content: counter(li, decimal-leading-zero);
-    position: absolute;
-    left: 0;
-    top: 0.15rem;
-    padding-top: 0.15rem;
-    border-top: 3px solid var(--accent, var(--ink));
-    font-family: var(--font-mono);
-    font-size: var(--t-micro);
-    font-weight: 700;
-    color: var(--ink);
+    margin-bottom: 0.6rem;
   }
   .prose a {
     font-weight: 700;

@@ -9,8 +9,9 @@ lineColor: "blue"
 line: "A"
 year: 2026
 wordmark: "last-stop"
-featured: false
-order: 5
+featured: true
+order: 3
+decision: "I wanted to pay homage to the MTA, with a game riders could play underground without internet."
 ---
 
 ## Overview
@@ -19,17 +20,6 @@ A daily arcade game built for the group chat. Everyone gets the same Daily Commu
 shared, date-seeded map with identical Track Work obstacles and passenger spawns), and
 when you inevitably crash, you get a service-alert card ("Service Suspended — this
 train made 28 stops") and a five-line emoji result made for iMessage.
-
-## What I built
-
-- A deterministic daily puzzle: one `mulberry32` PRNG seeded by the date drives the
-  whole map, so every player worldwide compares the same commute.
-- Crisp pixel art at any screen density, drawn on a low-res offscreen canvas and
-  integer-scaled with smoothing off.
-- A Local → Express difficulty curve: the ticker speeds up and an EXP badge appears
-  once your train hits 12 passengers.
-- Streaks tracked on a MetroCard that earns a punch per day, plus instant
-  swipe-up-to-re-board restarts. No menus, ever.
 
 ## Key decisions
 
@@ -44,6 +34,17 @@ train made 28 stops") and a five-line emoji result made for iMessage.
 [//]: # "Hidden until you write something here. Prompts:"
 [//]: # "Making swipe controls feel right on phones."
 [//]: # "Keeping the daily puzzle fair when everyone shares the same seed."
+
+## What I built
+
+- A deterministic daily puzzle: one `mulberry32` PRNG seeded by the date drives the
+  whole map, so every player worldwide compares the same commute.
+- Crisp pixel art at any screen density, drawn on a low-res offscreen canvas and
+  integer-scaled with smoothing off.
+- A Local → Express difficulty curve: the ticker speeds up and an EXP badge appears
+  once your train hits 12 passengers.
+- Streaks tracked on a MetroCard that earns a punch per day, plus instant
+  swipe-up-to-re-board restarts. No menus, ever.
 
 ## Outcome
 

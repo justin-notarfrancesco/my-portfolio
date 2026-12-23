@@ -10,6 +10,7 @@ line: "G"
 year: 2026
 featured: true
 order: 1
+decision: "I wanted something fast and cheap that I could show a friend, so there's no server. Everything runs in the browser."
 ---
 
 ## Overview
@@ -18,17 +19,6 @@ Most "best places to live" lists use someone else's priorities. Gem Finder lets 
 your own. It divides the US Eastern and Central time zones into 855,826 hexagons of about
 two square miles each and scores every one on six things: distance to a Trader Joe's and a
 Target, nearby libraries and coffee shops, hilly terrain, and walkability.
-
-## What I built
-
-- An Off, Want, or Need control for each layer. Wants raise a place's score; Needs also
-  hide places that fall short.
-- Filters for states, distance from cities, major airports, and shoreline, which narrow the
-  map and the Top 25 without changing any scores.
-- A custom WebGL 2 layer for MapLibre that draws every hexagon in one instanced call. The
-  geometry is uploaded once, so changing a filter only sends new colors.
-- A Python pipeline that turns Census, EPA, USGS, FAA, OpenStreetMap, and Overture data
-  into compressed binary files the browser decodes. There is no database or API key.
 
 ## Key decisions
 
@@ -42,6 +32,17 @@ Target, nearby libraries and coffee shops, hilly terrain, and walkability.
 [//]: # "Hidden until you write something here. Prompts:"
 [//]: # "Keeping 855,826 hexagons responsive while filters change."
 [//]: # "Reconciling store and venue data from sources that disagree."
+
+## What I built
+
+- An Off, Want, or Need control for each layer. Wants raise a place's score; Needs also
+  hide places that fall short.
+- Filters for states, distance from cities, major airports, and shoreline, which narrow the
+  map and the Top 25 without changing any scores.
+- A custom WebGL 2 layer for MapLibre that draws every hexagon in one instanced call. The
+  geometry is uploaded once, so changing a filter only sends new colors.
+- A Python pipeline that turns Census, EPA, USGS, FAA, OpenStreetMap, and Overture data
+  into compressed binary files the browser decodes. There is no database or API key.
 
 ## Outcome
 

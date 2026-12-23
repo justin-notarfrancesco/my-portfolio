@@ -20,19 +20,6 @@ behind the local businesses they'd send a friend to, and you find businesses thr
 people you know. There are no anonymous reviews, no ads, and no way to pay for a higher
 spot.
 
-## What I built
-
-- A business directory searchable by name or trade, with browse-by-trade and
-  browse-by-city filters and a page for every business.
-- A people directory, A to Z, where each person's page lists the businesses they vouch
-  for, so every recommendation comes with a name attached.
-- Passwordless sign-in by text message: enter a mobile number and get a 6-digit code. A
-  Cloudflare Turnstile check screens out bots before a code is sent.
-- An "Add your business" flow behind sign-in, so every listing is tied to a real account.
-- Progressive enhancement throughout: search is a plain GET form, the trade and city
-  pickers are native disclosure elements, and writes go through Next.js Server Actions, so
-  the core of the site works before client JavaScript loads.
-
 ## Key decisions
 
 [//]: # "Hidden until you write something here: add a few short paragraphs or bullets. These [//] lines never render. Prompts:"
@@ -46,6 +33,19 @@ spot.
 [//]: # "Hidden until you write something here. Prompts:"
 [//]: # "The hardest part of the people-to-business graph, or of seeding a directory nobody has vouched in yet."
 [//]: # "Anything about SMS codes and bot screening that didn't work the first time."
+
+## What I built
+
+- A business directory searchable by name or trade, with browse-by-trade and
+  browse-by-city filters and a page for every business.
+- A people directory, A to Z, where each person's page lists the businesses they vouch
+  for, so every recommendation comes with a name attached.
+- Passwordless sign-in by text message: enter a mobile number and get a 6-digit code. A
+  Cloudflare Turnstile check screens out bots before a code is sent.
+- An "Add your business" flow behind sign-in, so every listing is tied to a real account.
+- Progressive enhancement throughout: search is a plain GET form, the trade and city
+  pickers are native disclosure elements, and writes go through Next.js Server Actions, so
+  the core of the site works before client JavaScript loads.
 
 ## Outcome
 

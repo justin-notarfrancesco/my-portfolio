@@ -35,7 +35,7 @@ export const PERSON = {
     'Search and discovery UX',
     'Frontend architecture',
     'Web performance',
-    'Design systems',
+    'Design system components',
     'TypeScript',
     'React',
     'Web accessibility',

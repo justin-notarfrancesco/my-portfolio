@@ -11,6 +11,7 @@ year: 2022
 wordmark: "can-my-cat-eat"
 featured: true
 order: 2
+decision: "Well-known toxins get fixed answers. There's no reason to spend an API call on a question with an obvious answer."
 ---
 
 ## Overview
@@ -19,6 +20,20 @@ Cat owners google this constantly and get a page of ads before an answer. Can My
 Eat XYZ does one thing: you type a food, and you get "yep" or "nope" followed by two or
 three sentences of why. Every food has its own shareable URL, so a link to /grapes
 is the answer.
+
+## Key decisions
+
+[//]: # "Hidden until you write something here: add a few short paragraphs or bullets. These [//] lines never render. Prompts:"
+[//]: # "Why fixed, vetted answers for known toxins before the model is ever asked."
+[//]: # "Why a constrained yes/no-first prompt, and how you tested that it holds."
+[//]: # "Why a Firebase cache with a timeout, written only from the server."
+[//]: # "Why every food gets its own shareable URL."
+
+## What was hard
+
+[//]: # "Hidden until you write something here. Prompts:"
+[//]: # "Where Gemini's answers went wrong, and how you caught it."
+[//]: # "Getting the AI safety guardrails (disclaimer, ASPCA number, consent-gated analytics) right without burying the answer."
 
 ## What I built
 
@@ -37,20 +52,6 @@ is the answer.
 - Guardrails for an AI answer about pets: an "AI-generated, not veterinary advice" note
   and the ASPCA Poison Control number under every answer, full terms and privacy pages,
   and analytics that load only after cookie consent.
-
-## Key decisions
-
-[//]: # "Hidden until you write something here: add a few short paragraphs or bullets. These [//] lines never render. Prompts:"
-[//]: # "Why fixed, vetted answers for known toxins before the model is ever asked."
-[//]: # "Why a constrained yes/no-first prompt, and how you tested that it holds."
-[//]: # "Why a Firebase cache with a timeout, written only from the server."
-[//]: # "Why every food gets its own shareable URL."
-
-## What was hard
-
-[//]: # "Hidden until you write something here. Prompts:"
-[//]: # "Where Gemini's answers went wrong, and how you caught it."
-[//]: # "Getting the AI safety guardrails (disclaimer, ASPCA number, consent-gated analytics) right without burying the answer."
 
 ## Outcome
 

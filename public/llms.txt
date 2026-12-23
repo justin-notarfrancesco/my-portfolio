@@ -1,7 +1,7 @@
 # Justin Notarfrancesco
 
 > Justin Notarfrancesco is a frontend engineer at JPMorgan Chase, where he has
-> worked for over five years. He builds search, browse, and detail pages in
+> worked for over five years. He builds browse, filter, and detail pages in
 > React and TypeScript, and cares about discovery UX, frontend architecture,
 > fast pages, and readable code. His side projects are built to learn and for fun.
 

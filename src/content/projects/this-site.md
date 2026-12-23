@@ -19,15 +19,6 @@ subway wayfinding: authentic MTA line colors, route bullets as project markers, 
 strict typographic grid. Projects live as markdown files in an Astro content
 collection, so adding one is a single file with typed frontmatter.
 
-## What I built
-
-- A theme built on the nine MTA line colors, with a helper that resolves semantic
-  keys ("red", "yellow") or raw hex from content frontmatter.
-- Type-safe project pages: a Zod-validated content collection drives the cards,
-  detail routes, and homepage feature slots from one source of truth.
-- Privacy-friendly analytics with Umami's data-attribute API: a small, consistent
-  event vocabulary instead of tracking everything.
-
 ## Key decisions
 
 [//]: # "Hidden until you write something here: add a few short paragraphs or bullets. These [//] lines never render. Prompts:"
@@ -40,6 +31,15 @@ collection, so adding one is a single file with typed frontmatter.
 [//]: # "Hidden until you write something here. Prompts:"
 [//]: # "Making the subway train ride the portrait frame (offset-path: border-box) and articulate around corners."
 [//]: # "Keeping the layout steady at every width, in print, and at large text sizes."
+
+## What I built
+
+- A theme built on the nine MTA line colors, with a helper that resolves semantic
+  keys ("red", "yellow") or raw hex from content frontmatter.
+- Type-safe project pages: a Zod-validated content collection drives the cards,
+  detail routes, and homepage feature slots from one source of truth.
+- Privacy-friendly analytics with Umami's data-attribute API: a small, consistent
+  event vocabulary instead of tracking everything.
 
 ## Outcome
 

@@ -11,6 +11,8 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    /** One interesting decision, in a sentence or two. Shown on the homepage when featured; omitted until written. */
+    decision: z.string().optional(),
     techStack: z.array(z.string()).default([]),
     /** Path under /public, e.g. "/projects/foo.png". Optional — a themed placeholder renders if omitted. */
     image: z.string().optional(),

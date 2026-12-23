@@ -32,7 +32,7 @@ export const PERSON = {
   ],
   knowsAbout: [
     'Frontend engineering',
-    'Search and discovery UX',
+    'Browse and discovery UX',
     'Frontend architecture',
     'Web performance',
     'Design system components',

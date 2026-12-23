@@ -22,7 +22,7 @@ export const stats = [
 export const skillGroups = [
   { line: 'C', title: 'Core', skills: ['TypeScript', 'JavaScript', 'HTML', 'CSS'] },
   { line: 'F', title: 'Frameworks', skills: ['React', 'Next.js', 'Astro', 'Tailwind CSS'] },
-  { line: 'D', title: 'Focus', skills: ['Search and discovery UX', 'Frontend architecture', 'Web performance', 'Design system components'] },
+  { line: 'D', title: 'Focus', skills: ['Browse and discovery UX', 'Frontend architecture', 'Web performance', 'Design system components'] },
   { line: 'Q', title: 'Quality', skills: ['Jest', 'Playwright', 'Storybook', 'Accessibility'] },
   { line: 'L', title: 'Platform', skills: ['REST APIs', 'Vite', 'Vercel', 'Claude Code'] },
 ];

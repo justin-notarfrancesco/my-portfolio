@@ -3,7 +3,7 @@ title: "Gem Finder"
 description: "A map that scores places to live across the eastern and central US by what matters to you: walkability, coffee shops, libraries, hills, and nearby stores. Mark each one Off, Want, or Need, and the map and Top 25 update in the browser."
 techStack: ["React", "TypeScript", "MapLibre GL", "WebGL 2", "H3", "Python"]
 liveUrl: "https://gem-finder-green.vercel.app"
-repoUrl: "https://github.com/justin-notarfrancesco/gem-finder"
+# repoUrl: "https://github.com/justin-notarfrancesco/gem-finder" # private repo; uncomment to show the Source link
 image: "/projects/gem-finder.png"
 lineColor: "green"
 line: "G"

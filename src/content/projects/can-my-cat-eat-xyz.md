@@ -3,7 +3,7 @@ title: "canmycateat.xyz"
 description: "Type any food and get a straight yes-or-no answer on whether your cat can eat it, with the reasoning. Known cat toxins get fixed, vetted answers; everything else comes from Gemini, cached in Firebase."
 techStack: ["React", "Tailwind CSS", "Gemini API", "Vercel Functions", "Firebase"]
 liveUrl: "https://canmycateat.xyz"
-repoUrl: "https://github.com/justin-notarfrancesco/can-my-cat-eat-xyz"
+# repoUrl: "https://github.com/justin-notarfrancesco/can-my-cat-eat-xyz" # private repo; uncomment to show the Source link
 image: "/projects/can-my-cat-eat-xyz.png"
 lineColor: "orange"
 line: "F"

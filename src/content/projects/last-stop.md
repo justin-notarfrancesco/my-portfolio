@@ -3,7 +3,7 @@ title: "LAST STOP"
 description: "Snake, but you're driving the NYC subway: swipe a 16-bit pixel-art train around a route map, couple on cars as you pick up passengers, and share your crash as a Wordle-style emoji card."
 techStack: ["TypeScript", "HTML Canvas", "Vite"]
 liveUrl: "https://last-stop-five.vercel.app"
-repoUrl: "https://github.com/justin-notarfrancesco/subway-snake"
+# repoUrl: "https://github.com/justin-notarfrancesco/subway-snake" # private repo; uncomment to show the Source link
 image: "/projects/last-stop.png"
 lineColor: "blue"
 line: "A"

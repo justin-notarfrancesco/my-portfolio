@@ -3,7 +3,7 @@ title: "notar.nyc"
 description: "This site: a portfolio styled after the 1970 NYC Transit Authority Standards Manual, built with Astro so every page ships as static HTML with almost no JavaScript."
 techStack: ["Astro", "TypeScript", "Content Collections", "Umami", "Vercel"]
 liveUrl: "https://notar.nyc"
-repoUrl: "https://github.com/justin-notarfrancesco/my-portfolio"
+# repoUrl: "https://github.com/justin-notarfrancesco/my-portfolio" # private repo; uncomment to show the Source link
 image: "/projects/this-site.png"
 lineColor: "yellow"
 line: "N"

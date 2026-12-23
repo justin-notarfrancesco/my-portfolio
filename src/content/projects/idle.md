@@ -3,7 +3,7 @@ title: "idle"
 description: "A demo of treasury software for startups, built to practice money math: T-bill ladders, maker-checker transfer controls, and a to-the-cent ledger priced from live U.S. Treasury rates. Every rate is real and every cent is accounted for."
 techStack: ["Next.js", "TypeScript", "Zustand", "Vitest + fast-check", "Playwright"]
 liveUrl: "https://idle-woad.vercel.app"
-repoUrl: "https://github.com/justin-notarfrancesco/idle"
+# repoUrl: "https://github.com/justin-notarfrancesco/idle" # private repo; uncomment to show the Source link
 image: "/projects/idle.png"
 lineColor: "darkgreen"
 line: "4"

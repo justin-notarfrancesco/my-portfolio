@@ -9,7 +9,7 @@ import SubwayTrain from '../components/SubwayTrain.astro';
 import Wordmark from '../components/wordmarks/Wordmark.astro';
 import profile from '../assets/profile.png';
 import { LINKEDIN_URL } from '../lib/profile';
-import { firstSentence, host, inline } from '../lib/project-text';
+import { firstSentence, host, inline, smart } from '../lib/project-text';
 import { resolveColor } from '../lib/theme';
 import { PERSON, SITE_URL } from '../lib/schema';
 
@@ -146,7 +146,7 @@ const schema = {
               <div class="spread__side reveal">
                 <p class="spread__desc">{firstSentence(p.data.description)}</p>
                 {p.data.decision && (
-                  <p class="spread__decision"><b>Decision:</b> <Fragment set:html={inline(p.data.decision)} /></p>
+                  <p class="spread__decision"><b>{smart(p.data.decision.lead)}</b> <Fragment set:html={inline(p.data.decision.text)} /></p>
                 )}
 
                 <div class="spread__actions">

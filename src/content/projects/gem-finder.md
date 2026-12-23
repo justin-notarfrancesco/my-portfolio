@@ -10,7 +10,9 @@ line: "G"
 year: 2026
 featured: true
 order: 1
-decision: "I wanted something fast and cheap that I could show a friend, so there's no server. Everything runs in the browser."
+decision:
+  lead: "No server."
+  text: "I wanted something fast and cheap that I could show a friend, so everything runs in the browser."
 ---
 
 ## Overview

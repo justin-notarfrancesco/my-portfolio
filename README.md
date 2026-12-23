@@ -60,8 +60,8 @@ Add a Markdown file to `src/content/projects/`. The Work page and the project's 
 it up automatically, and a missing or misspelled required field fails the build.
 
 - `featured: true` puts it on the home page, which shows the first three by `order`.
-- `decision` is one or two sentences about a choice behind the project. It shows on the home
-  page when the project is featured.
+- `decision` is a choice behind the project: a short bold `lead`, then a sentence of `text`. It
+  shows on the home page when the project is featured.
 - A section with no text under its heading stays hidden.
 
 ## Analytics

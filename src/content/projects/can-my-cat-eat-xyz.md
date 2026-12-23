@@ -11,7 +11,9 @@ year: 2022
 wordmark: "can-my-cat-eat"
 featured: true
 order: 2
-decision: "Well-known toxins get fixed answers. There's no reason to spend an API call on a question with an obvious answer."
+decision:
+  lead: "Toxins skip the AI."
+  text: "There's no reason to spend an API call on a question with an obvious answer."
 ---
 
 ## Overview

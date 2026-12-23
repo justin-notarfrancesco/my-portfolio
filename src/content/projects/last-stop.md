@@ -11,7 +11,9 @@ year: 2026
 wordmark: "last-stop"
 featured: true
 order: 3
-decision: "I wanted to pay homage to the MTA, with a game riders could play underground without internet."
+decision:
+  lead: "Plays without internet."
+  text: "I wanted to pay homage to the MTA with a game riders could play underground."
 ---
 
 ## Overview

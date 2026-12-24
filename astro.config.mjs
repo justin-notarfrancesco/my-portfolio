@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
 
@@ -11,6 +11,32 @@ export default defineConfig({
   integrations: [sitemap()],
   // Pages stay prerendered; the adapter only serves on-demand routes like /api/email.
   adapter: vercel(),
+  // Downloaded at build time and served from this site.
+  fonts: [
+    {
+      provider: fontProviders.google(),
+      name: 'Public Sans',
+      cssVariable: '--font-public-sans',
+      weights: [400, 700],
+      styles: ['normal'],
+      subsets: ['latin'],
+      fallbacks: ['Arial', 'sans-serif'],
+    },
+  ],
+  // Pages from the previous multi-page site. Search engines know them as
+  // /about/ and so on; 'never' strips the slash first so these still match.
+  trailingSlash: 'never',
+  redirects: {
+    '/about': '/',
+    '/contact': '/#contact',
+    '/projects': '/',
+    '/projects/can-my-cat-eat-xyz': '/',
+    '/projects/gem-finder': '/',
+    '/projects/idle': '/',
+    '/projects/last-stop': '/',
+    '/projects/this-site': '/',
+    '/projects/vouched': '/',
+  },
   vite: {
     build: {
       rollupOptions: {

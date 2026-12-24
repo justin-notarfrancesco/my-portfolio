@@ -1,35 +1,23 @@
 # Justin Notarfrancesco
 
-> Justin Notarfrancesco is a frontend engineer at JPMorgan Chase, where he has
-> worked for over five years. He builds browse, filter, and detail pages in
-> React and TypeScript, and cares about discovery UX, frontend architecture,
-> fast pages, and readable code. His side projects are built to learn and for fun.
+> Justin Notarfrancesco is a frontend engineer with over five years at
+> JPMorganChase, working on Chase Experiences, where cardmembers browse events.
 
-Site: https://notar.nyc, a portfolio styled after the 1970 NYC Transit
-Authority Standards Manual, built with Astro as static HTML.
+Site: https://notar.nyc, a single page with a short introduction, side projects,
+and contact links.
 
-## Pages
+## Side projects
 
-- [About](https://notar.nyc/about): background, skills, and tech stack
-- [Work](https://notar.nyc/projects): selected projects with full write-ups
-- [Contact](https://notar.nyc/contact): email, GitHub, and LinkedIn
-
-## Selected projects
-
-- [Gem Finder](https://notar.nyc/projects/gem-finder): a map that scores places to
-  live across the eastern and central US by what matters to you (React, WebGL 2)
-- [canmycateat.xyz](https://notar.nyc/projects/can-my-cat-eat-xyz): a
-  single-purpose cat-nutrition answer engine on the Gemini API
-- [idle](https://notar.nyc/projects/idle): a demo of treasury software for
-  startups, built to practice money math: T-bill ladders, maker-checker transfer controls, and a to-the-cent ledger
-  priced from live U.S. Treasury data (Next.js, TypeScript, property-based tests)
-- [vouched](https://notar.nyc/projects/vouched): find local businesses through
-  people you know, with real names, no ads, and no paid ranking (Next.js)
-- [LAST STOP](https://notar.nyc/projects/last-stop): a daily subway-themed
-  arcade game in vanilla TypeScript and canvas
-- [notar.nyc](https://notar.nyc/projects/this-site): this site
+- [Gem Finder](https://gem-finder-green.vercel.app): a map that scores places to
+  live by what matters to you, like coffee shops, libraries and hills
+- [vouched](https://www.vouchedsoftware.com): find local businesses through
+  people you know, with no ads and no anonymous reviews
+- [idle](https://idle-woad.vercel.app): a demo of treasury software for startups;
+  the company is made up, but the Treasury rates are real
+- [canmycateat.xyz](https://canmycateat.xyz): type in a food and find out whether
+  your cat can eat it
 
 ## Elsewhere
 
-- GitHub: https://github.com/justin-notarfrancesco
 - LinkedIn: https://www.linkedin.com/in/justin-notarfrancesco/
+- GitHub: https://github.com/justin-notarfrancesco

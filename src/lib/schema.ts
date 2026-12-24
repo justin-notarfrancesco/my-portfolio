@@ -1,14 +1,16 @@
 /**
  * Shared JSON-LD entities. The Person object is the single source of truth
- * for who Justin is — every page that emits schema references it by @id so
- * search engines and AI crawlers consolidate one entity, not three.
+ * for who Justin is; the home page emits it.
  */
 
 export const SITE_URL = 'https://notar.nyc';
 /** The default share card. Bump ?v= whenever og.png changes: LinkedIn, X and
  * Slack cache previews by image URL, so a new URL is what makes them refetch. */
-export const OG_IMAGE = '/og.png?v=2';
+export const OG_IMAGE = '/og.png?v=3';
 export const PERSON_ID = `${SITE_URL}/#justin`;
+
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/justin-notarfrancesco/';
+export const GITHUB_URL = 'https://github.com/justin-notarfrancesco';
 
 export const PERSON = {
   '@type': 'Person',
@@ -19,7 +21,7 @@ export const PERSON = {
   jobTitle: 'Frontend Engineer',
   worksFor: {
     '@type': 'Organization',
-    name: 'JPMorgan Chase',
+    name: 'JPMorganChase',
     url: 'https://www.jpmorganchase.com',
   },
   address: {
@@ -27,8 +29,8 @@ export const PERSON = {
     addressCountry: 'US',
   },
   sameAs: [
-    'https://github.com/justin-notarfrancesco',
-    'https://www.linkedin.com/in/justin-notarfrancesco/',
+    GITHUB_URL,
+    LINKEDIN_URL,
   ],
   knowsAbout: [
     'Frontend engineering',
@@ -40,12 +42,4 @@ export const PERSON = {
     'React',
     'Web accessibility',
   ],
-};
-
-/** Minimal by-reference form for pages where PERSON is the author, not the subject. */
-export const PERSON_REF = {
-  '@type': 'Person',
-  '@id': PERSON_ID,
-  name: 'Justin Notarfrancesco',
-  url: SITE_URL,
 };

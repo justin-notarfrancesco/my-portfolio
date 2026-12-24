@@ -22,12 +22,10 @@ When building any feature with user interaction (buttons, links, forms, CTAs), a
 
 Existing events (keep new names consistent with these):
 
-- `nav-click` — `destination` (header nav + brand link, `src/components/Nav.astro`)
-- `footer-click` — `destination` (all footer links, `src/components/Footer.astro`)
-- `social-click` — `platform` (`src/components/SocialLink.astro`)
-- `project-click` — `project`, plus `target` (`demo` | `repo`) on the project detail page's outbound buttons (`src/components/ProjectCard.astro`, `src/pages/projects/[slug].astro`)
-- `contact-click` — `target` (`form` | `mailto` | `reveal`) (`src/pages/contact.astro`; `reveal` is the Turnstile-gated first click on an email link, which then switches to its real event)
-- `cta-click` — `destination` (in-page CTAs on `src/pages/index.astro` and `src/pages/404.astro`)
+- `project-click` — `project` (project tiles, `src/pages/index.astro`; ids in `src/lib/projects.ts`)
+- `social-click` — `platform` (LinkedIn and GitHub links, `src/pages/index.astro`)
+- `contact-click` — `target` (`reveal` | `mailto`) (Email link, `src/pages/index.astro`; `reveal` is the Turnstile-gated first click, which then switches to `mailto`)
+- `cta-click` — `destination` (in-page links on `src/pages/index.astro` and `src/pages/404.astro`)
 - `not-found` — `path` (JS `umami.track()` call in `src/pages/404.astro`, guarded with `typeof umami !== 'undefined'`; path only, never query strings)
 
 Never put PII in event names or properties (no emails, no free text). Each stored property counts toward the 100k events/month free quota — instrument meaningful interactions, not everything.

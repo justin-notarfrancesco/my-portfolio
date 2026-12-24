@@ -1,33 +1,11 @@
 ---
-import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-import ChapterHead from '../components/ChapterHead.astro';
-import LineBadge from '../components/LineBadge.astro';
-import NowArriving from '../components/NowArriving.astro';
-import SubwayTrain from '../components/SubwayTrain.astro';
-import Wordmark from '../components/wordmarks/Wordmark.astro';
-import profile from '../assets/profile.png';
-import { LINKEDIN_URL } from '../lib/profile';
-import { firstSentence, host, inline, smart } from '../lib/project-text';
-import { resolveColor } from '../lib/theme';
-import { PERSON, SITE_URL } from '../lib/schema';
-
-const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const featured = projects.filter((p) => p.data.featured).slice(0, 3);
-const featuredList = featured.length ? featured : projects.slice(0, 3);
-const others = projects.filter((p) => !featuredList.includes(p));
-
-// Each featured project gets one short spread: 2.1, 2.2, … The full write-up
-// lives on its project page.
-const spreads = featuredList.map((p, i) => ({
-  p,
-  n: `2.${i + 1}`,
-  accent: resolveColor(p.data.lineColor),
-}));
-
-const ext = { target: '_blank', rel: 'me noopener noreferrer' };
-const out = { target: '_blank', rel: 'noopener noreferrer' };
+import cat from '../assets/cat.jpg';
+import lake from '../assets/lake-catherine.png';
+import { projects } from '../lib/projects';
+import { GITHUB_URL, LINKEDIN_URL, PERSON, SITE_URL } from '../lib/schema';
+import { TURNSTILE_SITE_KEY } from '../lib/turnstile';
 
 const schema = {
   '@context': 'https://schema.org',
@@ -38,608 +16,281 @@ const schema = {
       '@id': `${SITE_URL}/#site`,
       url: SITE_URL,
       name: 'Justin Notarfrancesco',
-      description:
-        'Portfolio of Justin Notarfrancesco, a frontend engineer at JPMorgan Chase who builds browse, filter, and detail pages in React and TypeScript.',
       about: { '@id': PERSON['@id'] },
     },
   ],
 };
 ---
 
-<Layout dockSentinel="hero">
+<Layout>
   <script type="application/ld+json" slot="head" is:inline set:html={JSON.stringify(schema)} />
 
-  <!-- 1.0 HERO -->
-  <section class="hero" id="hero" aria-labelledby="hero-name">
-    <div class="wrap">
-      <div class="chapter">
-        <span class="chapter__num">1.0</span>
-        <span>Introduction</span>
+  <header class="top">
+    <div class="wrap top__grid">
+      <div class="intro">
+        <h1>Justin Notarfrancesco</h1>
+        <p>
+          I’m a frontend engineer with over five years at JPMorganChase. I work on Chase Experiences, where
+          cardmembers browse events.
+        </p>
+        <p class="intro__contact">
+          <a href="#contact" data-umami-event="cta-click" data-umami-event-destination="#contact">Contact</a>
+        </p>
       </div>
-
-      <div class="g12 hero__grid">
-        <div class="hero__intro">
-          <NowArriving />
-          <h1 id="hero-name" class="hero__name">Justin<br />Notarfrancesco</h1>
-          <p class="hero__title">Frontend Engineer</p>
-
-          <div class="hero__copy">
-            <p class="hero__tagline">Wayfinding for the web.</p>
-            <p class="hero__subline">
-              Over five years at JPMorgan Chase. I make pages easy to browse, and fast by
-              loading less.
-            </p>
-          </div>
-
-          <div class="hero__foot">
-            <ul class="hero__lines" aria-label="Selected technologies">
-              <!-- Mnemonic bullets, as in the stats: R React, A (the flagship
-                   express) TypeScript, C CSS, and the 4 (the Lexington Avenue
-                   express, the system's fastest trunk) for Performance. Mixing
-                   in a number also keeps the row from spelling anything. -->
-              <li><LineBadge label="R" size={28} eager /> React</li>
-              <li><LineBadge label="A" size={28} eager /> TypeScript</li>
-              <li><LineBadge label="C" size={28} eager /> HTML/CSS</li>
-              <li><LineBadge label="4" size={28} eager /> Performance</li>
-            </ul>
-          </div>
-
-          <!-- See the work, or reach out. -->
-          <div class="hero__cta">
-            <a class="btn btn--ink" href="/projects" data-umami-event="cta-click" data-umami-event-destination="/projects">View work <span aria-hidden="true">&rarr;</span></a>
-            <a class="btn btn--line" href="/contact" data-umami-event="cta-click" data-umami-event-destination="/contact">Contact</a>
-            <a class="btn btn--line" href={LINKEDIN_URL} {...ext} data-umami-event="social-click" data-umami-event-platform="linkedin">LinkedIn <span aria-hidden="true">&nearr;</span><span class="sr-only"> (opens in new tab)</span></a>
-          </div>
-        </div>
-
-        <figure class="hero__fig">
-          <div class="hero__media">
-            <div class="hero__frame">
-              <Image src={profile} alt="Portrait of Justin Notarfrancesco" width={480} height={480} densities={[1, 2]} loading="eager" />
-            </div>
-            <SubwayTrain />
-          </div>
-          <figcaption class="caption"><span class="mono">Fig. 1.1</span> Justin Notarfrancesco</figcaption>
-        </figure>
+      <!-- One wide drawing. The box is the size of the portrait; the landscape
+           runs past it on both sides to fill any screen. -->
+      <div class="scene">
+        <img
+          src={lake.src}
+          width={lake.width}
+          height={lake.height}
+          fetchpriority="high"
+          alt="Pixel-art portrait of Justin with a black cat on one shoulder, at Lake Catherine in Utah, with Pioneer Peak behind"
+        />
       </div>
-      <p class="folio" aria-hidden="true"><span>1.0 &mdash; Introduction</span><span>01</span></p>
     </div>
-  </section>
+  </header>
 
-  <!-- 2.0 FEATURED WORK -->
-  <section class="work" aria-labelledby="work-title">
-    <div class="wrap">
-      <ChapterHead
-        num="2.0"
-        title="Featured Work"
-        id="work-title"
-        link={{ href: '/projects', label: 'All work', attrs: { 'data-umami-event': 'cta-click', 'data-umami-event-destination': '/projects' } }}
-      >
-        <p class="eyebrow" slot="eyebrow"><span class="mono">EXPRESS SERVICE</span></p>
-      </ChapterHead>
-
+  <main class="wrap">
+    <h2>Side projects</h2>
+    <div class="tiles">
       {
-        spreads.map(({ p, n, accent }, i) => (
-          <article class:list={['spread', { 'spread--flip': i % 2 === 1 }]} style={`--accent:${accent}`} aria-labelledby={`t-${p.id}`}>
-            <div class="spread__bar reveal">
-              <span class="spread__num num">{n}</span>
-              <LineBadge label={p.data.line} size={36} />
-              <h3 class="spread__title" id={`t-${p.id}`}>
-                <a href={`/projects/${p.id}`} data-umami-event="project-click" data-umami-event-project={p.id}>
-                  {p.data.wordmark ? <Wordmark name={p.data.wordmark} /> : p.data.title}
-                </a>
+        projects.map((p) => (
+          <article class="card">
+            <Image
+              class="square"
+              src={p.image}
+              alt={p.alt}
+              widths={[320, 480, 640, 800]}
+              sizes="(max-width: 37.5em) 100vw, (max-width: 64em) 50vw, 310px"
+            />
+            <div class="card__head">
+              <h3>
+                <a href={p.url} target="_blank" rel="noopener noreferrer" data-umami-event="project-click" data-umami-event-project={p.id}>
+                  {p.name}<span class="sr-only"> (opens in a new tab)</span></a>
               </h3>
-              {p.data.year && <span class="spread__year mono">{p.data.year}</span>}
+              <span class="card__year">{p.year}</span>
             </div>
-
-            <div class="g12 spread__grid">
-              <figure class="spread__fig reveal">
-                <a class="shot" href={`/projects/${p.id}`} tabindex="-1" aria-hidden="true" data-umami-event="project-click" data-umami-event-project={p.id}>
-                  {p.data.image && <img src={p.data.image} alt="" width="2560" height="1600" loading="lazy" decoding="async" />}
-                </a>
-                <figcaption class="caption">
-                  <span class="mono">Fig. {n}</span> {p.data.title}
-                  {host(p.data.liveUrl) && host(p.data.liveUrl) !== p.data.title && <span class="caption__host mono">{host(p.data.liveUrl)}</span>}
-                </figcaption>
-              </figure>
-
-              <div class="spread__side reveal">
-                <p class="spread__desc">{firstSentence(p.data.description)}</p>
-                {p.data.decision && (
-                  <p class="spread__decision"><b>{smart(p.data.decision.lead)}</b> <Fragment set:html={inline(p.data.decision.text)} /></p>
-                )}
-
-                <div class="spread__actions">
-                  {p.data.liveUrl && (
-                    <a class="btn btn--ink" href={p.data.liveUrl} {...out} data-umami-event="project-click" data-umami-event-project={p.id} data-umami-event-target="demo">Live site <span aria-hidden="true">&nearr;</span><span class="sr-only"> for {p.data.title} (opens in new tab)</span></a>
-                  )}
-                  {p.data.repoUrl && (
-                    <a class="btn btn--line" href={p.data.repoUrl} {...out} data-umami-event="project-click" data-umami-event-project={p.id} data-umami-event-target="repo">Source <span aria-hidden="true">&nearr;</span><span class="sr-only"> for {p.data.title} (opens in new tab)</span></a>
-                  )}
-                  <a class="btn btn--text" href={`/projects/${p.id}`} data-umami-event="project-click" data-umami-event-project={p.id}>Read case study<span class="sr-only">: {p.data.title}</span> <span aria-hidden="true">&rarr;</span></a>
-                </div>
-              </div>
-            </div>
+            <p>{p.text}</p>
           </article>
         ))
       }
-      <p class="folio" aria-hidden="true"><span>2.0 &mdash; Featured Work</span><span>02</span></p>
     </div>
-  </section>
+  </main>
 
-  <!-- 3.0 MORE WORK -->
-  {
-    others.length > 0 && (
-      <section class="more" aria-labelledby="more-title">
-        <div class="wrap">
-          <ChapterHead num="3.0" title="More Work" id="more-title" />
-            <ol class="more__list">
-              {others.map((p, i) => (
-                <li class="row reveal" style={`--accent:${resolveColor(p.data.lineColor)}`}>
-                  <span class="row__num num">3.{i + 1}</span>
-                  <div class="row__main">
-                    <div class="row__head">
-                      <LineBadge label={p.data.line} size={28} />
-                      <h3 class="row__title">
-                        <a href={`/projects/${p.id}`} data-umami-event="project-click" data-umami-event-project={p.id}>
-                          {p.data.wordmark ? <Wordmark name={p.data.wordmark} /> : p.data.title}
-                        </a>
-                      </h3>
-                    </div>
-                    <p class="row__desc">{firstSentence(p.data.description)}</p>
-                    <div class="row__stack mono dots"><ul>{p.data.techStack.map((t) => <li>{t}</li>)}</ul></div>
-                  </div>
-                  <div class="row__meta">
-                    {p.data.year && <span class="mono">{p.data.year}</span>}
-                    <span class="row__links">
-                      {p.data.liveUrl && (
-                        <a class="link" href={p.data.liveUrl} {...out} data-umami-event="project-click" data-umami-event-project={p.id} data-umami-event-target="demo">Live site <span aria-hidden="true">&nearr;</span><span class="sr-only"> for {p.data.title} (opens in new tab)</span></a>
-                      )}
-                      {p.data.repoUrl && (
-                        <a class="link" href={p.data.repoUrl} {...out} data-umami-event="project-click" data-umami-event-project={p.id} data-umami-event-target="repo">Source <span aria-hidden="true">&nearr;</span><span class="sr-only"> for {p.data.title} (opens in new tab)</span></a>
-                      )}
-                    </span>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          <p class="folio" aria-hidden="true"><span>3.0 &mdash; More Work</span><span>03</span></p>
-        </div>
-      </section>
-    )
-  }
+  <footer id="contact" class="wrap tiles">
+    <Image
+      class="square"
+      src={cat}
+      alt="Close-up of the black cat from the portrait"
+      widths={[320, 480, 640, 800]}
+      sizes="(max-width: 37.5em) 100vw, (max-width: 64em) 50vw, 310px"
+    />
+    <div class="contact">
+      <h2>Contact</h2>
+      <!-- The address isn't in the page. The first click checks for a human and
+           shows it here; the next one opens a mail draft. -->
+      <p>
+        <a
+          href="#contact"
+          data-email-reveal
+          data-umami-event="contact-click"
+          data-umami-event-target="reveal"
+          data-umami-after={JSON.stringify({ event: 'contact-click', target: 'mailto' })}
+        ><span data-email-text>Email</span></a>
+      </p>
+      <div id="email-challenge" data-sitekey={TURNSTILE_SITE_KEY}></div>
+      <p id="email-status" class="contact__status" aria-live="polite"></p>
+      <noscript><p class="contact__status">Email needs JavaScript. LinkedIn works without it.</p></noscript>
+      <p>
+        <a href={LINKEDIN_URL} target="_blank" rel="me noopener noreferrer" data-umami-event="social-click" data-umami-event-platform="linkedin">
+          LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+      </p>
+      <p>
+        <a href={GITHUB_URL} target="_blank" rel="me noopener noreferrer" data-umami-event="social-click" data-umami-event-platform="github">
+          GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+      </p>
+    </div>
+  </footer>
 </Layout>
 
+<script>
+  import '../scripts/email-gate';
+</script>
+
 <style>
-  /* ---------- 1.0 Hero ---------- */
-  .hero {
-    padding-top: clamp(1.25rem, 3vw, 2rem);
+  .top {
+    position: relative;
+    overflow: hidden;
+    background: var(--sky);
   }
-  .hero__grid {
-    margin-top: clamp(2rem, 5vw, 3.5rem);
-    align-items: start;
-  }
-  /* The intro adopts the page's columns, so the copy block's measure ends on
-     a column line instead of at an arbitrary rem width. */
-  .hero__intro {
-    grid-column: 1 / span 7;
+  .top__grid {
     display: grid;
-    grid-template-columns: subgrid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 24px;
   }
-  /* :global so child components (Now Arriving) are placed too. */
-  .hero__intro > :global(*) {
-    grid-column: 1 / -1;
-    min-width: 0;
-  }
-  .hero__name {
-    margin-top: 1.1rem;
-    /* The floor tracks the viewport too, so a reader's larger default text
-       can't push the surname past a phone's edge. */
-    font-size: clamp(min(2.35rem, 11vw), 7.4vw, 6.4rem);
-    line-height: 0.92;
-    letter-spacing: -0.025em;
-  }
-  .hero__title {
-    justify-self: start;
-    margin-top: 1.1rem;
-    padding: 0.4rem 0.6rem;
-    background: var(--ink);
-    color: var(--on-ink);
-    font-size: var(--t-small);
-    line-height: 1.2;
-    text-transform: uppercase;
-    letter-spacing: var(--track-caps);
-    font-weight: 700;
-  }
-  .hero__copy {
-    margin-top: clamp(1.75rem, 4vw, 2.75rem);
-    padding-top: 1.1rem;
-    border-top: 1px solid var(--hair);
-  }
-  .hero__intro > .hero__copy {
-    grid-column: 1 / span 6;
-  }
-  .hero__tagline {
-    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
-    font-weight: 700;
-    line-height: 1.12;
+  /* The right and bottom padding keep the text in open sky, clear of the trees. */
+  .intro {
+    position: relative;
+    z-index: 1;
+    grid-column: span 2;
+    padding: 32px 28% 26% 0;
+    font-size: clamp(1.375rem, 1rem + 1.1vw, 1.875rem);
+    line-height: 1.28;
     letter-spacing: -0.01em;
-  }
-  .hero__subline {
-    margin-top: 0.8rem;
-    font-size: var(--t-body);
-    color: var(--dim);
     text-wrap: pretty;
   }
-  .hero__foot {
-    margin-top: 2rem;
+  .intro h1 {
+    font-size: inherit;
+    line-height: inherit;
   }
-  .hero__cta {
-    margin-top: 1.75rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
+  .intro__contact {
+    margin-top: 0.9em;
   }
-  .hero__lines {
-    display: grid;
-    grid-template-columns: repeat(2, max-content);
-    gap: 0.6rem 1.5rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .hero__lines li {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-weight: 700;
-    font-size: var(--t-small);
-  }
-  .hero__fig {
-    grid-column: 9 / span 4;
-    padding-top: clamp(1.5rem, 4vw, 2.5rem);
-  }
-  .hero__media {
+
+  /* In the drawing the portrait is 92 cells wide and 76 tall, starting at cell
+     564 of 1000. Offset and width are those numbers over 92. */
+  .scene {
     position: relative;
-    /* Station markers + frame read as a subway-map line: black ring, white fill. */
-    --color-rule: var(--ink);
+    align-self: end;
+    aspect-ratio: 92 / 76;
   }
-  .hero__frame {
-    border: 2px solid var(--ink);
-    border-radius: var(--radius);
-    overflow: hidden;
-    background: var(--paper-2);
-  }
-  .hero__frame img {
-    width: 100%;
+  .scene img {
+    position: absolute;
+    bottom: 0;
+    left: -613.043%;
+    width: 1086.957%;
+    max-width: none;
     height: auto;
   }
-  /* The train rides ~19px outside the frame; the caption clears it. */
-  .hero__fig .caption {
-    margin-top: calc(var(--cap-gap) + 0.5rem);
-  }
 
-  /* ---------- 2.0 Featured Work ---------- */
-  .work {
-    padding-top: clamp(3.5rem, 8vw, 6rem);
-    border-top: 2px solid var(--ink);
+  main {
+    padding-top: 56px;
   }
-  .spread {
-    padding-block: clamp(2.5rem, 6vw, 4.5rem);
-  }
-  .spread:first-of-type {
-    padding-top: 0;
-  }
-  .spread:last-of-type {
-    padding-bottom: 0;
-  }
-  .spread + .spread {
-    border-top: 1px solid var(--hair);
-  }
-  .spread__bar {
-    display: flex;
-    align-items: center;
-    gap: 0.9rem;
-    padding-bottom: 1rem;
-    margin-bottom: clamp(1.25rem, 3vw, 2rem);
-    position: relative;
-    border-bottom: 1px solid var(--hair);
-  }
-  /* The project's line color, drawn as a thick route stripe under its name. */
-  .spread__bar::after {
-    content: '';
-    position: absolute;
-    inset: auto 0 -1px;
-    height: 6px;
-    background: var(--accent);
-    transform-origin: left;
-  }
-  .spread__title {
-    min-width: 0;
-    font-size: clamp(1.75rem, 3.6vw, 2.75rem);
-    line-height: 1;
+  main h2,
+  .contact {
+    font-size: var(--t-head);
+    line-height: 1.28;
     letter-spacing: -0.01em;
   }
-  .spread__title a {
-    background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
-    transition: background-size 0.3s var(--ease);
-    padding-bottom: 0.08em;
-  }
-  .spread__title a:hover,
-  .spread__title a:focus-visible {
-    background-size: 100% 2px;
-  }
-  .spread__year {
-    flex: none;
-    margin-left: auto;
-    font-size: var(--t-small);
-    color: var(--dim);
+  main h2 {
+    margin-bottom: 20px;
   }
 
-  .spread__grid {
-    row-gap: clamp(1.75rem, 4vw, 2.75rem);
-  }
-  .spread__fig {
-    grid-column: 1 / span 8;
-  }
-  .spread__side {
-    grid-column: 9 / span 4;
-    display: flex;
-    flex-direction: column;
-    gap: 1.4rem;
-  }
-  /* Flipped spreads swap the figure and its side panel. */
-  .spread--flip .spread__fig {
-    grid-column: 5 / span 8;
-    grid-row: 1;
-  }
-  .spread--flip .spread__side {
-    grid-column: 1 / span 4;
-    grid-row: 1;
-  }
-  .shot {
-    display: block;
-    border: 2px solid var(--ink);
-    background: var(--paper-2);
-    overflow: hidden;
-    aspect-ratio: 16 / 10;
-    box-shadow: var(--plate-shadow) var(--plate-shadow) 0 var(--accent);
-    transition:
-      box-shadow 0.3s var(--ease),
-      transform 0.3s var(--ease);
-  }
-  .shot img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top;
-    transition: transform 0.6s var(--ease);
-  }
-  @media (hover: hover) {
-    .shot:hover {
-      transform: translate(-3px, -3px);
-      box-shadow: calc(var(--plate-shadow) + 3px) calc(var(--plate-shadow) + 3px) 0 var(--accent);
-    }
-    .shot:hover img {
-      transform: scale(1.015);
-    }
-  }
-  .spread__desc {
-    max-width: 60ch;
-    font-size: var(--t-body);
-    line-height: 1.5;
-    text-wrap: pretty;
-  }
-  .spread__decision {
-    max-width: 60ch;
-    padding-top: 1rem;
-    border-top: 1px solid var(--hair);
-    line-height: 1.5;
-    color: var(--ink-2);
-    text-wrap: pretty;
-  }
-  /* Buttons share one row; the case-study link always gets its own line, so
-     every spread's actions read the same whether it has one button or two. */
-  .spread__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    align-items: center;
-  }
-  .spread__actions .btn--text {
-    flex-basis: 100%;
-    min-height: 2.75rem;
-  }
-
-  /* ---------- 3.0 More Work ---------- */
-  .more {
-    padding-top: clamp(3.5rem, 8vw, 6rem);
-    border-top: 2px solid var(--ink);
-  }
-  .more__list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  /* Rows sit on the page's columns: number in column 1, the entry from
-     column 2, and the year and links in the last two. */
-  .row {
+  .tiles {
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--col-gap);
-    row-gap: 0.75rem;
-    align-items: start;
-    padding-block: 1.25rem;
-    border-bottom: 1px solid var(--hair);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+  main .tiles {
+    row-gap: 48px;
+  }
+  .square {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  .card {
     position: relative;
   }
-  .row::before {
+  .card .square {
+    outline: 1px solid var(--hair);
+    outline-offset: -1px;
+  }
+  .card__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    margin: 14px 0 4px;
+    font-size: 1.125rem;
+    line-height: 1.33;
+  }
+  .card h3 {
+    min-width: 0;
+    font-size: inherit;
+    overflow-wrap: anywhere;
+  }
+  .card a {
+    text-decoration: none;
+  }
+  /* The whole card is the link. */
+  .card a::after {
     content: '';
     position: absolute;
-    left: 0;
-    top: -2px;
-    height: 2px;
-    width: 0;
-    background: var(--accent);
-    transition: width 0.4s var(--ease);
+    inset: 0;
   }
-  .row:hover::before,
-  .row:focus-within::before {
-    width: 100%;
-  }
-  .row__num {
-    grid-column: 1;
-    /* Centred on the 28px badge beside it. */
-    line-height: 28px;
-  }
-  .row__main {
-    grid-column: 2 / span 8;
-    min-width: 0;
-  }
-  .row__head {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-  .row__title {
-    min-width: 0;
-    font-size: min(1.3rem, 6.4vw);
-    line-height: 1.1;
-  }
-  .row__title a:hover,
-  .row__title a:focus-visible {
+  .card:hover a {
     text-decoration: underline;
     text-decoration-thickness: 2px;
-    text-underline-offset: 4px;
   }
-  .row__desc {
-    margin-top: 0.5rem;
-    font-size: var(--t-body);
-    color: var(--ink-2);
-    max-width: 60ch;
-    text-wrap: pretty;
+  .card a:focus-visible {
+    outline: none;
   }
-  .row__stack {
-    margin-top: 0.5rem;
-    font-size: var(--t-micro);
+  .card a:focus-visible::after {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+  .card__year {
     color: var(--dim);
   }
-  .row__meta {
-    grid-column: 10 / -1;
-    display: grid;
-    justify-items: end;
-    gap: 0.4rem;
-    font-size: var(--t-small);
-  }
-  .row__meta > .mono {
-    line-height: 28px;
-  }
-  .row__links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    column-gap: 1rem;
-  }
-  .row__links a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
+  .card p {
+    max-width: 34em;
+    text-wrap: pretty;
   }
 
-  /* ---------- Reveal: the route stripe draws in with its bar ---------- */
-  @media (prefers-reduced-motion: no-preference) {
-    :global(.js) .spread__bar.reveal::after {
-      transform: scaleX(0);
-      transition: transform 1s 0.15s var(--ease);
-    }
-    :global(.js) .spread__bar.reveal.is-in::after {
-      transform: none;
-    }
+  footer {
+    margin-top: 88px;
+    padding-bottom: 32px;
+  }
+  .contact {
+    grid-column: 2 / -1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .contact h2 {
+    font-size: inherit;
+    line-height: inherit;
+  }
+  .contact__status {
+    font-size: 1rem;
+    line-height: 1.4375;
+    letter-spacing: 0;
   }
 
-  /* ---------- Responsive ---------- */
-  @media (max-width: 62.5em) {
-    /* Tablets keep the name and portrait side by side, so the name and
-       View work stay in the first screen instead of under a stacked photo. */
-    .hero__intro {
-      grid-column: 1 / span 8;
+  @media (max-width: 64em) {
+    .tiles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .hero__intro > .hero__copy {
+  }
+  @media (max-width: 56em) {
+    .top__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .intro {
       grid-column: 1 / -1;
+      max-width: 34em;
+      padding: 28px 0 16px;
     }
-    .hero__fig {
-      grid-column: 9 / span 4;
-    }
-  }
-  /* Below this the side panel is too narrow for its two buttons. */
-  @media (max-width: 53.75em) {
-    .spread__fig,
-    .spread__side,
-    .spread--flip .spread__fig,
-    .spread--flip .spread__side {
-      grid-column: 1 / span 12;
-      grid-row: auto;
+    .scene {
+      grid-column: 2;
     }
   }
-  @media (max-width: 45em) {
-    /* Phones: name and CTA first, the portrait follows on the left edge,
-       three of the four guide columns wide. */
-    .hero__intro {
-      grid-column: 1 / span 12;
+  @media (max-width: 37.5em) {
+    .top__grid,
+    .tiles {
+      grid-template-columns: minmax(0, 1fr);
     }
-    .hero__fig {
-      grid-column: 1 / span 9;
-      grid-row: 2;
-      padding-top: 3rem;
-    }
-    /* The plate's offset shadow keeps the same gutter as the left edge. */
-    .shot {
-      margin-right: var(--plate-shadow);
-    }
-    .row__num {
-      display: none;
-    }
-    .row__main,
-    .row__meta {
-      grid-column: 1 / -1;
-    }
-    .row__meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      column-gap: 1rem;
-    }
-    .row__links {
-      justify-content: flex-start;
-    }
-  }
-  @media (max-width: 32.5em) {
-    /* One fixed row: badge, title, year. The chapter number already leads
-       the figure caption, so it steps aside rather than wrapping the bar. */
-    .spread__num {
-      display: none;
-    }
-    /* Floors in vw as well as rem, so the one-line wordmark still fits
-       when the reader's default text size is large. */
-    .spread__title {
-      font-size: clamp(min(1.35rem, 6.6vw), 6.6vw, 1.75rem);
-    }
-  }
-  @media (max-width: 27.5em) {
-    /* Button rows: the primary action takes the full width, the rest share
-       the row below (or stack, if the reader's text is large). */
-    .hero__cta {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5em), 1fr));
-    }
-    .hero__cta > :first-child {
-      grid-column: 1 / -1;
-    }
-    .hero__cta .btn {
+    .scene {
+      grid-column: 1;
       width: 100%;
+      max-width: 380px;
+      justify-self: end;
     }
-    .hero__lines {
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 8em), max-content));
+    .contact {
+      grid-column: 1;
     }
   }
 </style>

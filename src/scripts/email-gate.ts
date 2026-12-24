@@ -1,5 +1,5 @@
 /**
- * Turnstile-gated email reveal for the contact page.
+ * Turnstile-gated email reveal.
  *
  * The address is not in the page at all. A trusted click on any
  * `a[data-email-reveal]` runs a Cloudflare Turnstile check, exchanges the token
@@ -65,7 +65,7 @@ async function fetchEmail(container: HTMLElement): Promise<string> {
 }
 
 /** Resolve the address once per page view; failures reset so the user can retry. */
-export function getEmail(): Promise<string> {
+function getEmail(): Promise<string> {
   const container = document.getElementById('email-challenge');
   const status = document.getElementById('email-status');
   if (!container) return Promise.reject(new Error('missing'));

@@ -7,13 +7,8 @@ short introduction, a few side projects, and a way to get in touch.
 
 ## The design
 
-The look comes from the 1970 *New York City Transit Authority Graphics Standards Manual*:
-off-white paper, black Helvetica, a faint 12-column grid, numbered chapters, and route
-bullets in the real MTA line colors. A small subway train rides around the portrait on the
-home page.
-
-The theme is there to help people find their way around. Where a transit reference would make
-something harder to understand, the plain version wins.
+One page: an introduction, a grid of side projects, and contact links. The header is a pixel-art
+drawing of Lake Catherine in Utah, and its background is the same blue as the sky in the drawing.
 
 ## How it's built
 
@@ -22,47 +17,36 @@ something harder to understand, the plain version wins.
 | Framework | [Astro 7](https://astro.build) |
 | Language | TypeScript, strict mode |
 | Styling | Hand-written CSS with custom properties |
-| Content | Markdown, checked against a Zod schema at build time |
+| Font | Public Sans, downloaded at build time and self-hosted |
 | Tests | Vitest |
 | Analytics | Umami Cloud |
 | Hosting | Vercel |
 
-- **Static pages.** Every page is built ahead of time as HTML. The one server route,
-  `/api/email`, returns my email address after a Cloudflare Turnstile check, so the address
-  never appears in the page source.
-- **Very little JavaScript.** There is no UI framework in the browser. Small scripts handle
-  the scroll reveal, the contact bar that appears as you scroll, the email link, and the 404
-  page.
-- **Accessibility.** Skip link, landmarks, visible focus outlines, and support for reduced
-  motion. There is a print stylesheet too.
-- **One place for the theme.** Colors, type sizes, and spacing are custom properties in
-  [`src/styles/global.css`](src/styles/global.css). The line colors are also in
-  [`src/lib/theme.ts`](src/lib/theme.ts) for components that need them.
+- **Static page.** The page is built ahead of time as HTML. The one server route, `/api/email`,
+  returns my email address after a Cloudflare Turnstile check, so the address never appears in
+  the page source.
+- **Very little JavaScript.** There is no UI framework in the browser. Small scripts handle the
+  email link and the 404 page.
+- **Old addresses.** Pages from the previous version of the site redirect to the home page. The
+  list is in [`astro.config.mjs`](astro.config.mjs).
 
 ## Where things are
 
 ```text
 src/
-├── content.config.ts      # Schema for the projects
-├── content/projects/      # One Markdown file per project
 ├── layouts/Layout.astro   # Page shell, metadata, analytics
-├── pages/                 # Home, About, Work, project pages, Contact, 404
+├── pages/                 # Home, 404
 │   └── api/email.ts       # Returns the email address after the Turnstile check
-├── components/            # Nav, footer, route bullets, project cards, wordmarks
-├── lib/                   # Profile data, structured data, helpers, and their tests
+├── assets/                # Header drawing and project screenshots
+├── lib/                   # Project list, structured data, helpers
 ├── scripts/email-gate.ts  # Browser side of the email check
-└── styles/global.css      # Theme and base styles
+└── styles/global.css      # Colors and base styles
 ```
 
 ## Adding a project
 
-Add a Markdown file to `src/content/projects/`. The Work page and the project's own page pick
-it up automatically, and a missing or misspelled required field fails the build.
-
-- `featured: true` puts it on the home page, which shows the first three by `order`.
-- `decision` is a choice behind the project: a short bold `lead`, then a sentence of `text`. It
-  shows on the home page when the project is featured.
-- A section with no text under its heading stays hidden.
+Add an 800×800 screenshot to `src/assets/projects/` and an entry to
+[`src/lib/projects.ts`](src/lib/projects.ts). The grid is four across on desktop.
 
 ## Analytics
 

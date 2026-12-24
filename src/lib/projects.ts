@@ -28,15 +28,6 @@ export const projects: Project[] = [
     alt: 'Map of the eastern US shaded by score',
   },
   {
-    id: 'vouched',
-    name: 'vouched',
-    year: 2026,
-    url: 'https://www.vouchedsoftware.com',
-    text: 'Find local businesses through people you know. No ads and no anonymous reviews.',
-    image: vouched,
-    alt: 'vouched home page',
-  },
-  {
     id: 'idle',
     name: 'idle',
     year: 2026,
@@ -53,5 +44,14 @@ export const projects: Project[] = [
     text: 'Type in a food and find out whether your cat can eat it.',
     image: canmycateat,
     alt: 'Search box under the words can my cat eat xyz',
+  },
+  {
+    id: 'vouched',
+    name: 'vouched',
+    year: 2026,
+    url: 'https://www.vouchedsoftware.com',
+    text: 'Find local businesses through people you know. No ads and no anonymous reviews.',
+    image: vouched,
+    alt: 'vouched home page',
   },
 ];

@@ -9,7 +9,7 @@ and contact links.
 ## Side projects
 
 - [Gem Finder](https://gem-finder-green.vercel.app): a map that scores places to
-  live by what matters to you, like coffee shops, libraries and hills
+  live by what matters to you, like coffee shops, libraries, and terrain
 - [vouched](https://www.vouchedsoftware.com): find local businesses through
   people you know, with no ads and no anonymous reviews
 - [idle](https://idle-woad.vercel.app): a demo of treasury software for startups;

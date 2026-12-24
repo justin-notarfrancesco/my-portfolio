@@ -1,7 +1,12 @@
 ---
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
+import birdLarge from '../assets/bird-large.svg?url';
+import birdSmall from '../assets/bird-small.svg?url';
 import cat from '../assets/cat.jpg';
+import glint1 from '../assets/glint-1.svg?url';
+import glint2 from '../assets/glint-2.svg?url';
+import glint3 from '../assets/glint-3.svg?url';
 import lake from '../assets/lake-catherine.png';
 import { projects } from '../lib/projects';
 import { GITHUB_URL, LINKEDIN_URL, PERSON, SITE_URL } from '../lib/schema';
@@ -26,6 +31,13 @@ const schema = {
   <script type="application/ld+json" slot="head" is:inline set:html={JSON.stringify(schema)} />
 
   <header class="top">
+    <!-- Decoration, off with reduced motion. The birds come before the drawing so
+         they can pass behind the mountain, and their path stays clear of the text. -->
+    <div class="birds" aria-hidden="true">
+      <div>
+        {[birdLarge, birdSmall, birdLarge].map((src) => <i style={`background-image: url("${src}")`} />)}
+      </div>
+    </div>
     <div class="wrap top__grid">
       <div class="intro">
         <h1>Justin Notarfrancesco</h1>
@@ -47,6 +59,8 @@ const schema = {
           fetchpriority="high"
           alt="Pixel-art portrait of Justin with a black cat on one shoulder, at Lake Catherine in Utah, with Pioneer Peak behind"
         />
+        {[glint1, glint2, glint3].map((src) => <img class="glint" src={src} alt="" aria-hidden="true" />)}
+        <span class="blink" aria-hidden="true"></span>
       </div>
     </div>
   </header>
@@ -164,6 +178,143 @@ const schema = {
     height: auto;
   }
 
+  /* One cell of the drawing at the current size, so the birds match it. */
+  .top {
+    --cell: calc((min(100vw, 1360px) - 112px) / 3 / 92);
+    /* The birds start just above the peak and climb out of view. */
+    --birds-top: calc(100% - 96 * var(--cell));
+    --birds-y: -300px;
+  }
+  .birds {
+    display: none;
+    position: absolute;
+    top: var(--birds-top);
+    left: 0;
+  }
+  .birds div {
+    position: relative;
+    width: calc(28 * var(--cell));
+    height: calc(13 * var(--cell));
+  }
+  .birds i {
+    position: absolute;
+    left: 0;
+    top: calc(4 * var(--cell));
+    width: calc(11 * var(--cell));
+    height: calc(5 * var(--cell));
+    background-size: 400% 100%;
+  }
+  .birds i:nth-child(2) {
+    left: calc(12 * var(--cell));
+    top: 0;
+    width: calc(9 * var(--cell));
+    height: calc(4 * var(--cell));
+  }
+  .birds i:nth-child(3) {
+    left: calc(17 * var(--cell));
+    top: calc(8 * var(--cell));
+  }
+  .glint {
+    opacity: 0;
+  }
+  /* The eyes are 10 by 2 cells. Half a cell more on each side, over black fur,
+     so rounding never leaves a sliver of yellow. */
+  .blink {
+    position: absolute;
+    left: calc(100% * 72.5 / 92);
+    top: calc(100% * 38.5 / 76);
+    width: calc(100% * 11 / 92);
+    height: calc(100% * 3 / 76);
+    background: #010101;
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .birds {
+      display: block;
+      animation: fly 32s linear 1.5s infinite backwards;
+    }
+    .birds div {
+      animation: swoop 32s 1.5s infinite backwards;
+    }
+    .birds i {
+      animation: flap 0.9s steps(4) infinite;
+    }
+    .birds i:nth-child(2) {
+      animation-duration: 0.76s;
+    }
+    .birds i:nth-child(3) {
+      animation-delay: -0.35s;
+    }
+    .glint {
+      animation: glint 4.5s steps(3) infinite;
+    }
+    .glint:nth-of-type(3) {
+      animation-delay: -1.5s;
+    }
+    .glint:nth-of-type(4) {
+      animation-delay: -3s;
+    }
+    .blink {
+      animation: blink 7s step-end infinite;
+    }
+  }
+  /* Half the screen in about six seconds, then a wait. It turns off before the text. */
+  @keyframes fly {
+    from {
+      transform: translateX(100vw);
+    }
+    20%,
+    to {
+      transform: translateX(50vw);
+    }
+  }
+  /* Four frames: the sheet moves by its own width, 400% of the bird. */
+  @keyframes flap {
+    to {
+      background-position-x: 133.333%;
+    }
+  }
+  @keyframes swoop {
+    from {
+      transform: none;
+      animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.7);
+    }
+    20%,
+    to {
+      transform: translateY(var(--birds-y));
+    }
+  }
+  @keyframes glint {
+    0%,
+    45%,
+    to {
+      opacity: 0;
+    }
+    20% {
+      opacity: 0.85;
+    }
+  }
+  @keyframes blink {
+    0%,
+    62%,
+    66%,
+    68.5%,
+    to {
+      opacity: 0;
+    }
+    60%,
+    66.5% {
+      opacity: 1;
+    }
+  }
+  @media print {
+    .birds,
+    .glint {
+      display: none;
+    }
+  }
+
   main {
     padding-top: 56px;
   }
@@ -277,8 +428,17 @@ const schema = {
     .scene {
       grid-column: 2;
     }
+    .top {
+      --cell: calc((100vw - 88px) / 2 / 92);
+      /* The text is above the drawing here, so they dip behind the mountain. */
+      --birds-top: calc(100% - 89 * var(--cell));
+      --birds-y: calc(40 * var(--cell));
+    }
   }
   @media (max-width: 37.5em) {
+    .top {
+      --cell: calc(min(100vw - 40px, 380px) / 92);
+    }
     .top__grid,
     .tiles {
       grid-template-columns: minmax(0, 1fr);

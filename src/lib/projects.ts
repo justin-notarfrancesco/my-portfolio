@@ -23,7 +23,7 @@ export const projects: Project[] = [
     name: 'Day Return',
     year: 2026,
     url: 'https://day-return.vercel.app',
-    text: 'Day trips from New York by train. Pick a day and see where you can go, how long you’d have there, and the fare.',
+    text: 'Day trips from New York by train and ferry. Pick a day and see where you can go, how long you’d have there, and the fare.',
     image: dayReturn,
     alt: 'Day Return trip to Tarrytown, with a photo of its lighthouse, the time there, and the round-trip fare',
   },

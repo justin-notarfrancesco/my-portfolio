@@ -25,7 +25,7 @@ export const projects: Project[] = [
     url: 'https://day-return.vercel.app',
     text: 'Day trips from New York by train. Pick a day and see where you can go, how long you’d have there, and the fare.',
     image: dayReturn,
-    alt: 'Day Return calendar with a trip to Tarrytown and its round-trip fare',
+    alt: 'Day Return trip to Tarrytown, with a photo of its lighthouse, the time there, and the round-trip fare',
   },
   {
     id: 'gem-finder',

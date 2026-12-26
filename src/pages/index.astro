@@ -42,8 +42,9 @@ const schema = {
       <div class="intro">
         <h1>Justin Notarfrancesco</h1>
         <p>
-          I’m a frontend engineer with over five years at JPMorganChase. I work on Chase Experiences, where
-          cardmembers browse events.
+          I’m a frontend engineer in New York City with over five years at JPMorganChase. I work on the browse,
+          filter, and detail pages for Chase Experiences, where cardmembers find events. I build them in React and
+          TypeScript.
         </p>
         <p class="intro__contact">
           <a href="#contact" data-umami-event="cta-click" data-umami-event-destination="#contact">Contact</a>
@@ -86,6 +87,7 @@ const schema = {
               <span class="card__year">{p.year}</span>
             </div>
             <p>{p.text}</p>
+            <p class="card__tech"><span class="sr-only">Built with </span>{p.tech}</p>
           </article>
         ))
       }
@@ -390,6 +392,10 @@ const schema = {
   .card p {
     max-width: 34em;
     text-wrap: pretty;
+  }
+  .card .card__tech {
+    margin-top: 4px;
+    color: var(--dim);
   }
 
   footer {

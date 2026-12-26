@@ -26,6 +26,8 @@ export const PERSON = {
   },
   address: {
     '@type': 'PostalAddress',
+    addressLocality: 'New York',
+    addressRegion: 'NY',
     addressCountry: 'US',
   },
   sameAs: [

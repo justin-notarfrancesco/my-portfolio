@@ -20,7 +20,7 @@ html {
 
 body {
   margin: 0;
-  background: #fff;
+  background: var(--sky); /* Safari 26+ ignores theme-color and colors the area by the notch from this */
   color: var(--ink);
   font-family: var(--font-public-sans);
   font-size: 1rem;
@@ -73,6 +73,9 @@ a:focus-visible {
 }
 
 @media print {
+  body {
+    background: #fff;
+  }
   * {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;

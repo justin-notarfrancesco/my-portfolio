@@ -66,68 +66,71 @@ const schema = {
     </div>
   </header>
 
-  <main class="wrap">
-    <h2>Side projects</h2>
-    <div class="tiles">
-      {
-        projects.map((p) => (
-          <article class="card">
-            <Image
-              class="square"
-              src={p.image}
-              alt={p.alt}
-              widths={[320, 480, 640, 800]}
-              sizes="(max-width: 37.5em) 100vw, (max-width: 64em) 50vw, 310px"
-            />
-            <div class="card__head">
-              <h3>
-                <a href={p.url} target="_blank" rel="noopener noreferrer" data-umami-event="project-click" data-umami-event-project={p.id}>
-                  {p.name}<span class="sr-only"> (opens in a new tab)</span></a>
-              </h3>
-              <span class="card__year">{p.year}</span>
-            </div>
-            <p>{p.text}</p>
-            <p class="card__tech"><span class="sr-only">Built with </span>{p.tech}</p>
-          </article>
-        ))
-      }
-    </div>
-  </main>
+  <!-- The body is sky blue for Safari, so everything below the header sits on white. -->
+  <div class="sheet">
+    <main class="wrap">
+      <h2>Side projects</h2>
+      <div class="tiles">
+        {
+          projects.map((p) => (
+            <article class="card">
+              <Image
+                class="square"
+                src={p.image}
+                alt={p.alt}
+                widths={[320, 480, 640, 800]}
+                sizes="(max-width: 37.5em) 100vw, (max-width: 64em) 50vw, 310px"
+              />
+              <div class="card__head">
+                <h3>
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" data-umami-event="project-click" data-umami-event-project={p.id}>
+                    {p.name}<span class="sr-only"> (opens in a new tab)</span></a>
+                </h3>
+                <span class="card__year">{p.year}</span>
+              </div>
+              <p>{p.text}</p>
+              <p class="card__tech"><span class="sr-only">Built with </span>{p.tech}</p>
+            </article>
+          ))
+        }
+      </div>
+    </main>
 
-  <footer id="contact" class="wrap tiles">
-    <Image
-      class="square"
-      src={cat}
-      alt="Close-up of the black cat from the portrait"
-      widths={[320, 480, 640, 800]}
-      sizes="(max-width: 37.5em) 100vw, (max-width: 64em) 50vw, 310px"
-    />
-    <div class="contact">
-      <h2>Contact</h2>
-      <!-- The address isn't in the page. The first click checks for a human and
-           shows it here; the next one opens a mail draft. -->
-      <p>
-        <a
-          href="#contact"
-          data-email-reveal
-          data-umami-event="contact-click"
-          data-umami-event-target="reveal"
-          data-umami-after={JSON.stringify({ event: 'contact-click', target: 'mailto' })}
-        ><span data-email-text>Email</span></a>
-      </p>
-      <div id="email-challenge" data-sitekey={TURNSTILE_SITE_KEY}></div>
-      <p id="email-status" class="contact__status" aria-live="polite"></p>
-      <noscript><p class="contact__status">Email needs JavaScript. LinkedIn works without it.</p></noscript>
-      <p>
-        <a href={LINKEDIN_URL} target="_blank" rel="me noopener noreferrer" data-umami-event="social-click" data-umami-event-platform="linkedin">
-          LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
-      </p>
-      <p>
-        <a href={GITHUB_URL} target="_blank" rel="me noopener noreferrer" data-umami-event="social-click" data-umami-event-platform="github">
-          GitHub<span class="sr-only"> (opens in a new tab)</span></a>
-      </p>
-    </div>
-  </footer>
+    <footer id="contact" class="wrap tiles">
+      <Image
+        class="square"
+        src={cat}
+        alt="Close-up of the black cat from the portrait"
+        widths={[320, 480, 640, 800]}
+        sizes="(max-width: 37.5em) 100vw, (max-width: 64em) 50vw, 310px"
+      />
+      <div class="contact">
+        <h2>Contact</h2>
+        <!-- The address isn't in the page. The first click checks for a human and
+             shows it here; the next one opens a mail draft. -->
+        <p>
+          <a
+            href="#contact"
+            data-email-reveal
+            data-umami-event="contact-click"
+            data-umami-event-target="reveal"
+            data-umami-after={JSON.stringify({ event: 'contact-click', target: 'mailto' })}
+          ><span data-email-text>Email</span></a>
+        </p>
+        <div id="email-challenge" data-sitekey={TURNSTILE_SITE_KEY}></div>
+        <p id="email-status" class="contact__status" aria-live="polite"></p>
+        <noscript><p class="contact__status">Email needs JavaScript. LinkedIn works without it.</p></noscript>
+        <p>
+          <a href={LINKEDIN_URL} target="_blank" rel="me noopener noreferrer" data-umami-event="social-click" data-umami-event-platform="linkedin">
+            LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+        </p>
+        <p>
+          <a href={GITHUB_URL} target="_blank" rel="me noopener noreferrer" data-umami-event="social-click" data-umami-event-platform="github">
+            GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+        </p>
+      </div>
+    </footer>
+  </div>
 </Layout>
 
 <script>
@@ -317,6 +320,9 @@ const schema = {
     }
   }
 
+  .sheet {
+    background: #fff;
+  }
   main {
     padding-top: 56px;
   }

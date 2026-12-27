@@ -6,7 +6,7 @@
 export const SITE_URL = 'https://notar.nyc';
 /** The default share card. Bump ?v= whenever og.png changes: LinkedIn, X and
  * Slack cache previews by image URL, so a new URL is what makes them refetch. */
-export const OG_IMAGE = '/og.png?v=3';
+export const OG_IMAGE = '/og.png?v=4';
 export const PERSON_ID = `${SITE_URL}/#justin`;
 
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/justin-notarfrancesco/';

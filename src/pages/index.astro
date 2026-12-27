@@ -8,6 +8,7 @@ import glint1 from '../assets/glint-1.svg?url';
 import glint2 from '../assets/glint-2.svg?url';
 import glint3 from '../assets/glint-3.svg?url';
 import lake from '../assets/lake-catherine.png';
+import shoreline from '../assets/shoreline.png';
 import { projects } from '../lib/projects';
 import { GITHUB_URL, LINKEDIN_URL, PERSON, SITE_URL } from '../lib/schema';
 import { TURNSTILE_SITE_KEY } from '../lib/turnstile';
@@ -61,6 +62,7 @@ const schema = {
         />
         {[glint1, glint2, glint3].map((src) => <img class="glint" src={src} alt="" aria-hidden="true" />)}
         <span class="blink" aria-hidden="true"></span>
+        <img class="shoreline" src={shoreline.src} width={shoreline.width} height={shoreline.height} alt="" aria-hidden="true" />
       </div>
     </div>
   </header>
@@ -140,7 +142,9 @@ const schema = {
   .top {
     position: relative;
     overflow: hidden;
-    background: var(--sky);
+    /* The shoreline hangs over the padding, which is white like the page below. */
+    padding-bottom: var(--shore);
+    background: linear-gradient(var(--sky), var(--sky)) content-box, #fff;
   }
   .top__grid {
     display: grid;
@@ -181,12 +185,18 @@ const schema = {
     max-width: none;
     height: auto;
   }
+  /* Rocks and grass that hang 5 cells below the drawing. The image is 6 cells
+     tall: its first row repeats the drawing's last, so no seam can show. */
+  .scene .shoreline {
+    bottom: calc(-100% * 5 / 76);
+  }
 
   /* One cell of the drawing at the current size, so the birds match it. */
   .top {
     --cell: calc((min(100vw, 1360px) - 112px) / 3 / 92);
+    --shore: calc(5 * var(--cell));
     /* The birds start just above the peak and climb out of view. */
-    --birds-top: calc(100% - 96 * var(--cell));
+    --birds-top: calc(100% - var(--shore) - 96 * var(--cell));
     --birds-y: -300px;
   }
   .birds {
@@ -442,13 +452,18 @@ const schema = {
     .top {
       --cell: calc((100vw - 88px) / 2 / 92);
       /* The text is above the drawing here, so they dip behind the mountain. */
-      --birds-top: calc(100% - 89 * var(--cell));
+      --birds-top: calc(100% - var(--shore) - 89 * var(--cell));
       --birds-y: calc(40 * var(--cell));
     }
   }
   @media (max-width: 37.5em) {
     .top {
       --cell: calc(min(100vw - 40px, 380px) / 92);
+      --shore: 0px;
+    }
+    /* The portrait fills a phone and the rocks are off screen, so the edge is straight. */
+    .scene .shoreline {
+      display: none;
     }
     .top__grid,
     .tiles {

@@ -1,6 +1,6 @@
 # notar.nyc
 
-The personal site of Justin Notarfrancesco, a frontend engineer in New York City. It has a
+The personal site of Justin Notarfrancesco, a senior frontend engineer in New York City. It has a
 short introduction, a few side projects, and a way to get in touch.
 
 **Live:** [notar.nyc](https://notar.nyc)

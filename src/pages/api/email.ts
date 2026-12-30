@@ -12,7 +12,7 @@ const json = (body: unknown, status = 200) =>
 
 /** Returns the contact address only for a request carrying a valid Turnstile token. */
 export const POST: APIRoute = async ({ request, clientAddress }) => {
-  if (!TURNSTILE_SECRET_KEY) return json({ error: 'unavailable' }, 503);
+  if (!TURNSTILE_SECRET_KEY || !EMAIL) return json({ error: 'unavailable' }, 503);
 
   let token = '';
   try {

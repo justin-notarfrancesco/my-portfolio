@@ -3,8 +3,7 @@
 > Justin Notarfrancesco is a senior frontend engineer in New York City with
 > over five years at JPMorganChase. Work covers the pages where Chase cardmembers
 > discover and book dining, sports, and entertainment experiences, in React and
-> TypeScript, with daily frontend code review and close work with design, product, and
-> backend.
+> TypeScript.
 
 Site: https://notar.nyc, a single page with a short introduction, side projects,
 and contact links.

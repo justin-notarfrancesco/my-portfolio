@@ -35,7 +35,7 @@ export const projects: Project[] = [
     name: 'Gem Finder',
     year: 2026,
     url: 'https://gem-finder-green.vercel.app',
-    text: 'A map that scores places to live in the eastern and central US by what matters to you, like coffee shops, libraries, and terrain.',
+    text: 'A map that scores places to live by what matters to you, like coffee shops, libraries, and hills.',
     tech: 'React, TypeScript, MapLibre',
     image: gemFinder,
     alt: 'Map of the eastern US shaded by score',

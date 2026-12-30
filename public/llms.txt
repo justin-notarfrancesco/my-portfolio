@@ -10,9 +10,8 @@ and contact links.
 
 ## Side projects
 
-- [Day Return](https://day-return.vercel.app): day trips from New York by train and ferry;
-  pick a day and see where you can go, how long you'd have there, and the fare;
-  schedules update through the day, and today's commuter trains show live times
+- [Day Return](https://day-return.vercel.app): pick a day and see where you can go
+  from New York by train or ferry, with fares and live train times
   (React, TypeScript, Astro)
 - [Gem Finder](https://gem-finder-green.vercel.app): a map that scores places to
   live in the eastern and central US by what matters to you, like coffee shops,

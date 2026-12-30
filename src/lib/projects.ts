@@ -25,7 +25,7 @@ export const projects: Project[] = [
     name: 'Day Return',
     year: 2026,
     url: 'https://day-return.vercel.app',
-    text: 'Day trips from New York by train and ferry. Pick a day and see where you can go, how long you’d have there, and the fare. Schedules update through the day, and today’s commuter trains show live times.',
+    text: 'Pick a day and see where you can go from New York by train or ferry, with fares and live train times.',
     tech: 'React, TypeScript, Astro',
     image: dayReturn,
     alt: 'Day Return trip to Tarrytown, with a photo of its lighthouse, the time there, and the round-trip fare',

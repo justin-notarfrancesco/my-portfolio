@@ -47,7 +47,7 @@ const schema = {
           pages where Chase cardmembers discover and book dining, sports, and entertainment experiences.
         </p>
         <p class="intro__contact">
-          <a href="#contact" data-umami-event="cta-click" data-umami-event-destination="#contact">Contact</a>
+          <a href="#contact">Contact</a>
         </p>
       </div>
       <!-- One wide drawing. The box is the size of the portrait; the landscape
@@ -84,7 +84,7 @@ const schema = {
               />
               <div class="card__head">
                 <h3>
-                  <a href={p.url} target="_blank" rel="noopener noreferrer" data-umami-event="project-click" data-umami-event-project={p.id}>
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" data-view={`/project/${p.id}`}>
                     {p.name}<span class="sr-only"> (opens in a new tab)</span></a>
                 </h3>
                 <span class="card__year">{p.year}</span>
@@ -113,20 +113,17 @@ const schema = {
           <a
             href="#contact"
             data-email-reveal
-            data-umami-event="contact-click"
-            data-umami-event-target="reveal"
-            data-umami-after={JSON.stringify({ event: 'contact-click', target: 'mailto' })}
           ><span data-email-text>Email</span></a>
         </p>
         <div id="email-challenge" data-sitekey={TURNSTILE_SITE_KEY}></div>
         <p id="email-status" class="contact__status" aria-live="polite"></p>
         <noscript><p class="contact__status">Email needs JavaScript. LinkedIn works without it.</p></noscript>
         <p>
-          <a href={LINKEDIN_URL} target="_blank" rel="me noopener noreferrer" data-umami-event="social-click" data-umami-event-platform="linkedin">
+          <a href={LINKEDIN_URL} target="_blank" rel="me noopener noreferrer" data-view="/to-linkedin">
             LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
         </p>
         <p>
-          <a href={GITHUB_URL} target="_blank" rel="me noopener noreferrer" data-umami-event="social-click" data-umami-event-platform="github">
+          <a href={GITHUB_URL} target="_blank" rel="me noopener noreferrer" data-view="/to-github">
             GitHub<span class="sr-only"> (opens in a new tab)</span></a>
         </p>
       </div>

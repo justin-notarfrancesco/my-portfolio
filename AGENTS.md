@@ -16,19 +16,21 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 
 ## Analytics
 
-The site uses Umami Cloud (free tier). The tracking script renders in `src/layouts/Layout.astro` for production builds only (`import.meta.env.PROD`); the website ID comes from `PUBLIC_UMAMI_WEBSITE_ID`, set in Vercel env settings (see `.env.example`). Nothing analytics-related runs in local dev — that is by design; do not add the ID locally or try to make the tracker load in dev.
+The site uses Vercel Web Analytics on the Hobby plan, which has no custom events or UTM reports. Each action worth counting is reported as a view of its own page instead, the same way as in the Day Return and Gem Finder repos. The code is in `src/scripts/analytics.ts`, started from `src/layouts/Layout.astro` for production builds only (`import.meta.env.PROD`). Nothing is sent in local dev, by design.
 
-When building any feature with user interaction (buttons, links, forms, CTAs), add tracking as part of the feature, not as a follow-up. Use Umami's data-attribute API: `data-umami-event` with a kebab-case event name, plus at most 1–2 `data-umami-event-*` properties drawn from the existing vocabulary — `destination`, `platform`, `project`, `target`, `path`.
+When building any feature with user interaction (buttons, links, forms, CTAs), add tracking as part of the feature, not as a follow-up. Add the path to the `Step` type, then put `data-view="/the-path"` on the element, or call `viewed()` when the moment isn't a click.
 
-Existing events (keep new names consistent with these):
+Existing views (keep new names consistent with these):
 
-- `project-click` — `project` (project tiles, `src/pages/index.astro`; ids in `src/lib/projects.ts`)
-- `social-click` — `platform` (LinkedIn and GitHub links, `src/pages/index.astro`)
-- `contact-click` — `target` (`reveal` | `mailto`) (Email link, `src/pages/index.astro`; `reveal` is the Turnstile-gated first click, which then switches to `mailto`)
-- `cta-click` — `destination` (in-page links on `src/pages/index.astro` and `src/pages/404.astro`)
-- `not-found` — `path` (JS `umami.track()` call in `src/pages/404.astro`, guarded with `typeof umami !== 'undefined'`; path only, never query strings)
+- `/` — the home page
+- `/from-linkedin` — arrived through `notar.nyc/?utm_source=linkedin`, sent as well as `/`
+- `/project/<id>` — opened a project (ids in `src/lib/projects.ts`)
+- `/email-shown` — passed the Turnstile check and saw the address
+- `/email-opened` — clicked the address to start an email
+- `/to-linkedin`, `/to-github` — clicked a contact link
+- `/not-found/<path>` — hit a missing page
 
-Never put PII in event names or properties (no emails, no free text). Each stored property counts toward the 100k events/month free quota — instrument meaningful interactions, not everything.
+Never put PII in a path (no emails, no free text), and never send query strings. Every view counts toward the 50k events/month shared by all projects on the Vercel team, and inflates total page views — count meaningful interactions, not everything. Visitor counts aren't affected.
 
 New pages must render through `src/layouts/Layout.astro` to be counted in page views.
 

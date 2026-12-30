@@ -8,6 +8,7 @@
  */
 
 import { buildMailtoHref } from '../lib/contact';
+import { viewed } from './analytics';
 
 declare global {
   interface Window {
@@ -93,23 +94,17 @@ function reveal(email: string) {
     link.href = buildMailtoHref(email);
     link.dataset.emailRevealed = 'true';
     link.querySelectorAll('[data-email-text]').forEach((el) => (el.textContent = email));
-
-    // Swap the pre-reveal analytics event for the link's real one.
-    const after = link.dataset.umamiAfter;
-    if (after) {
-      for (const attr of [...link.attributes]) {
-        if (attr.name.startsWith('data-umami-event')) link.removeAttribute(attr.name);
-      }
-      for (const [key, value] of Object.entries(JSON.parse(after) as Record<string, string>)) {
-        link.setAttribute(key === 'event' ? 'data-umami-event' : `data-umami-event-${key}`, value);
-      }
-    }
   });
+  viewed('/email-shown');
 }
 
 document.addEventListener('click', (event) => {
   const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[data-email-reveal]');
-  if (!link || link.dataset.emailRevealed) return; // revealed: let the mailto open normally
+  if (!link) return;
+  if (link.dataset.emailRevealed) {
+    viewed('/email-opened');
+    return; // let the mailto open normally
+  }
   event.preventDefault();
   if (!event.isTrusted) return;
   getEmail().catch(() => {});

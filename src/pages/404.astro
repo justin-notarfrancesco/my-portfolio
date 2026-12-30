@@ -4,19 +4,12 @@ import Layout from '../layouts/Layout.astro';
 
 <Layout title="Page not found | Justin Notarfrancesco" description="This page doesn’t exist.">
   <meta name="robots" content="noindex" slot="head" />
-  <main class="wrap">
+  <main class="wrap" data-not-found>
     <h1>Page not found</h1>
     <p>This page doesn’t exist, or it has moved.</p>
-    <p class="home"><a href="/" data-umami-event="cta-click" data-umami-event-destination="/">Go to the home page</a></p>
+    <p class="home"><a href="/">Go to the home page</a></p>
   </main>
 </Layout>
-
-<script is:inline>
-  // Umami only loads in production; the guard keeps dev and blocked clients silent.
-  if (typeof umami !== 'undefined') {
-    umami.track('not-found', { path: window.location.pathname });
-  }
-</script>
 
 <style>
   main {

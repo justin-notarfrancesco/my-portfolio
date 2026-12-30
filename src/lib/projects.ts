@@ -5,7 +5,7 @@ import gemFinder from '../assets/projects/gem-finder.jpg';
 import idle from '../assets/projects/idle.jpg';
 
 interface Project {
-  /** Short id, used as the analytics `project` value. */
+  /** Short id, used in the analytics path `/project/<id>`. */
   id: string;
   name: string;
   year: number;
